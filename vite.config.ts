@@ -24,6 +24,8 @@ export default defineConfig({
     cloudflare: {
       wrangler: {
         name: "journey-dua-echoes",
+        workers_dev: true,
+        routes: [{ pattern: "dua.nurulquran.com", custom_domain: true }],
       },
     } as { nodeCompat?: boolean; deployConfig?: boolean },
   },
