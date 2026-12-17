@@ -62,6 +62,12 @@ describe("saved settings", () => {
       translations: ["en"],
     });
   });
+
+  it("defaults arabicFont to indopak and accepts uthmani", () => {
+    expect(DEFAULTS.arabicFont).toBe("indopak");
+    expect(parseSettings({ arabicFont: "uthmani" }).arabicFont).toBe("uthmani");
+    expect(parseSettings({ arabicFont: "invalid" }).arabicFont).toBe("indopak");
+  });
 });
 
 describe("Urdu app labels", () => {
@@ -73,6 +79,11 @@ describe("Urdu app labels", () => {
       ur.settings,
       ur.playAll,
       ur.continuous,
+      ur.arabicFont,
+      ur.fontIndopak,
+      ur.fontUthmani,
+      ur.installApp,
+      ur.appInstalled,
       ur.reset,
       ur.duaOf(1, 4),
     ];

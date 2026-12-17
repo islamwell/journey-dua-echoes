@@ -88,8 +88,12 @@ export function CategoryTabs({
 }) {
   const { t, dir } = useStrings();
   return (
-    <div dir={dir} className="flex shrink-0 items-center justify-center px-4 pb-1">
-      <div role="group" aria-label={t.sections} className="flex items-center justify-center gap-1">
+    <div dir={dir} className="flex min-w-0 shrink items-center justify-center">
+      <div
+        role="group"
+        aria-label={t.sections}
+        className="flex items-center justify-center gap-0.5 sm:gap-1"
+      >
         {CATEGORIES.map((category) => {
           const active = category === value;
           return (
@@ -101,12 +105,12 @@ export function CategoryTabs({
               aria-pressed={active}
               title={t.category[category]}
               onClick={() => onChange(category)}
-              className="press grid min-h-11 min-w-11 shrink-0 place-items-center rounded-full"
+              className="press grid min-h-10 min-w-9 shrink-0 place-items-center rounded-full"
             >
               <span
                 className={cn(
-                  "cat-chip flex h-9 min-w-9 items-center justify-center rounded-full [text-shadow:none] nature:backdrop-blur-sm palm:backdrop-blur-sm",
-                  active && "cat-chip-on gap-2 px-3",
+                  "cat-chip flex h-8.5 min-w-8.5 items-center justify-center rounded-full [text-shadow:none] nature:backdrop-blur-sm palm:backdrop-blur-sm sm:h-9 sm:min-w-9",
+                  active && "cat-chip-on gap-1.5 px-2.5 sm:gap-2 sm:px-3",
                 )}
               >
                 {ICONS[category]}
@@ -120,7 +124,7 @@ export function CategoryTabs({
                   <span className="overflow-hidden">
                     <span
                       data-testid={active ? "section-name" : undefined}
-                      className="block whitespace-nowrap text-sm font-semibold ur:font-urdu ur:text-lg ur:leading-loose"
+                      className="block whitespace-nowrap text-xs font-semibold sm:text-sm ur:font-urdu ur:text-base ur:leading-loose"
                     >
                       {t.category[category]}
                     </span>

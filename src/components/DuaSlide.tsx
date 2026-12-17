@@ -100,11 +100,20 @@ export function DuaSlide({
         style={step(1)}
         className="rise mt-6 short:mt-3 rounded-3xl border border-border bg-card px-5 py-7 shadow-soft nature:mt-3 nature:border-transparent nature:bg-transparent nature:px-0 nature:py-3 nature:shadow-none palm:mt-3 palm:border-transparent palm:bg-transparent palm:px-0 palm:py-3 palm:shadow-none"
       >
-        <div lang="ar" className="text-arabic text-foreground">
+        <button
+          type="button"
+          lang="ar"
+          data-testid="arabic-dua-button"
+          aria-label={playingThis ? t.pauseDua(dua.title[lang]) : t.playDua(dua.title[lang])}
+          onClick={() => player.toggle(dua.id)}
+          className="text-arabic block w-full cursor-pointer rounded-2xl text-foreground transition-opacity active:opacity-75 focus-visible:outline-2 focus-visible:outline-ring"
+        >
           {dua.arabic.map((line, i) => (
-            <p key={`${i}-${line}`}>{line}</p>
+            <span key={`${i}-${line}`} className="block">
+              {line}
+            </span>
           ))}
-        </div>
+        </button>
         <div className="mt-6 flex flex-col items-center gap-4">
           <div className="flex flex-wrap items-center justify-center gap-2">
             <span

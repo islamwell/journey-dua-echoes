@@ -3,7 +3,6 @@ import { BookOpen, ListMusic, Pause, Play } from "lucide-react";
 import type { CSSProperties } from "react";
 
 import { useAudioPlayer } from "@/audio/player";
-import { CategoryTabs } from "@/components/CategoryTabs";
 import { WhatsAppShare } from "@/components/WhatsAppShare";
 import { DUAS, duasIn, isCategory, type Category } from "@/data/duas";
 import { useOfflineStatus } from "@/hooks/use-offline-status";
@@ -41,7 +40,6 @@ function ListenPage() {
   const player = useAudioPlayer();
   const { t, lang } = useStrings();
   const search = Route.useSearch();
-  const navigate = Route.useNavigate();
   const offline = useOfflineStatus();
   const category = search.cat ?? player.current.category;
   const list = duasIn(category);
@@ -49,11 +47,7 @@ function ListenPage() {
 
   return (
     <div className="scroll-calm text-scene h-full pb-8">
-      <CategoryTabs
-        value={category}
-        onChange={(cat) => void navigate({ to: ".", search: { cat }, replace: true })}
-      />
-      <div className="px-5 pt-1">
+      <div className="px-5 pt-2">
         <div className="animate-rise grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
           <div className="min-w-0">
             <h1 className="text-2xl font-semibold tracking-tight text-foreground ur:font-urdu ur:text-3xl ur:leading-[2] ur:tracking-normal">

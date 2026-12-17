@@ -27,10 +27,10 @@ const audio = (id: string, reciter: string): Dua["audio"] => ({
 });
 
 const SETTING_OUT_AR = [
-  "اللَّهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا الْبِرَّ وَالتَّقْوَىٰ، وَمِنَ الْعَمَلِ مَا تَرْضَىٰ،",
-  "اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا وَاطْوِ عَنَّا بُعْدَهُ،",
-  "اللَّهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ، وَالْخَلِيفَةُ فِي الْأَهْلِ،",
-  "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ وَعْثَاءِ السَّفَرِ، وَكَآبَةِ الْمَنْظَرِ، وَسُوءِ الْمُنْقَلَبِ فِي الْمَالِ وَالْأَهْلِ",
+  "اللَّهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا الْبِرَّ وَالتَّقْوَىٰ، وَمِنَ الْعَمَلِ مَا تَرْضَىٰ،",
+  "اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا وَاطْوِ عَنَّا بُعْدَهُ،",
+  "اللَّهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ، وَالْخَلِيفَةُ فِي الْأَهْلِ،",
+  "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ وَعْثَاءِ السَّفَرِ، وَكَآبَةِ الْمَنْظَرِ، وَسُوءِ الْمُنْقَلَبِ فِي الْمَالِ وَالْأَهْلِ",
 ] as const;
 
 const SAHIH_MUSLIM: Localized = { en: "Sahih Muslim", fr: "Sahih Muslim", ur: "صحیح مسلم" };
@@ -52,7 +52,7 @@ const ORIGINALS: readonly (Omit<Dua, "translations"> & { translations: Localized
       fr: "Une fois installé à sa place ou sur sa monture",
       ur: "جب سواری پر بیٹھ جائیں",
     },
-    arabic: ["سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ", "وَإِنَّا إِلَى رَبِّنَا لَمُنقَلِبُونَ"],
+    arabic: ["سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ", "وَإِنَّا إِلَى رَبِّنَا لَمُنقَلِبُونَ"],
     translations: {
       en: "Glory be to Him who has placed this at our service, for we could never have mastered it ourselves. And surely to our Lord we shall return.",
       fr: "Gloire à Celui qui a mis ceci à notre service, alors que nous n'étions pas capables de le dominer. Et c'est vers notre Seigneur que nous retournerons.",
@@ -91,7 +91,7 @@ const ORIGINALS: readonly (Omit<Dua, "translations"> & { translations: Localized
     arabic: [
       ...SETTING_OUT_AR.slice(0, -1),
       `${SETTING_OUT_AR[SETTING_OUT_AR.length - 1]}،`,
-      "آيِبُونَ، تَائِبُونَ، عَابِدُونَ، لِرَبِّنَا حَامِدُونَ",
+      "آيِبُونَ، تَائِبُونَ، عَابِدُونَ، لِرَبِّنَا حَامِدُونَ",
     ],
     translations: {
       en: `${SETTING_OUT.en} We return, repenting, worshipping, and praising our Lord.`,
@@ -110,7 +110,7 @@ const ORIGINALS: readonly (Omit<Dua, "translations"> & { translations: Localized
       fr: "À dire à celui qui part",
       ur: "جب کسی کو سفر پر رخصت کریں",
     },
-    arabic: ["أَسْتَوْدِعُ اللَّهَ دِينَكَ وَأَمَانَتَكَ وَخَوَاتِيمَ عَمَلِكَ"],
+    arabic: ["أَسْتَوْدِعُ اللَّهَ دِينَكَ وَأَمَانَتَكَ وَخَوَاتِيمَ عَمَلِكَ"],
     translations: {
       en: "I entrust to Allah your religion, your trust, and the final outcome of your deeds.",
       fr: "Je confie à Allah ta religion, ce dont tu as la charge et l'issue de tes œuvres.",

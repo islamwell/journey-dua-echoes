@@ -5,12 +5,15 @@ import { getDua } from "@/data/duas";
 import { SettingsProvider } from "@/settings/settings";
 import { DEFAULTS, STORAGE_KEY } from "@/settings/core";
 
+const toggleMock = vi.fn();
+
 vi.mock("@/audio/player", () => ({
-  useAudioPlayer: () => ({ isPlaying: false, current: getDua("leaving-home"), toggle: vi.fn() }),
+  useAudioPlayer: () => ({ isPlaying: false, current: getDua("leaving-home"), toggle: toggleMock }),
 }));
 afterEach(() => {
   cleanup();
   localStorage.clear();
+  toggleMock.mockReset();
 });
 
 it("closing a translation hides it on every dua and saves the choice", () => {
@@ -43,4 +46,14 @@ it("allows closing the last translation for Arabic-only reading", () => {
   fireEvent.click(screen.getByRole("button", { name: "Close English translation" }));
   expect(screen.queryByTestId("translation-en")).not.toBeInTheDocument();
   expect(JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "{}").translations).toEqual([]);
+});
+
+it("plays the dua when tapping the Arabic text", () => {
+  render(
+    <SettingsProvider>
+      <DuaSlide dua={getDua("leaving-home")} number={1} total={1} active />
+    </SettingsProvider>,
+  );
+  fireEvent.click(screen.getByTestId("arabic-dua-button"));
+  expect(toggleMock).toHaveBeenCalledWith("leaving-home");
 });

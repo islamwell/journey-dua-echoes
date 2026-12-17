@@ -45,7 +45,7 @@ describe("dua content", () => {
   it("makes the return dua the setting-out dua plus the closing line", () => {
     const out = DUAS.find((d) => d.id === "setting-out");
     const back = DUAS.find((d) => d.id === "returning");
-    expect(back?.arabic.at(-1)).toBe("آيِبُونَ، تَائِبُونَ، عَابِدُونَ، لِرَبِّنَا حَامِدُونَ");
+    expect(back?.arabic.at(-1)).toBe("آيِبُونَ، تَائِبُونَ، عَابِدُونَ، لِرَبِّنَا حَامِدُونَ");
     expect(back?.arabic.length).toBe((out?.arabic.length ?? 0) + 1);
   });
 
@@ -108,5 +108,15 @@ describe("dua content", () => {
     expect(
       afterDuaEnds({ repeat: false, continuous: true, index: 0, count: firstMorning.list.length }),
     ).toEqual({ type: "advance", index: 1 });
+  });
+
+  it("keeps canonical Arabic diacritic ordering and complete vocalization", () => {
+    for (const dua of DUAS) {
+      const text = dua.arabic.join(" ");
+      expect(text).not.toMatch(/[\u064B-\u0650\u0670]\u0651/);
+      expect(text).not.toMatch(/\u0627[\u064B-\u0652\u0670]/);
+      expect(text).not.toMatch(/[\u064B-\u0650\u0652]{2,}/);
+      expect(text).not.toMatch(/بسم الله|صلى الله/);
+    }
   });
 });

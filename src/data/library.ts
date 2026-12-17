@@ -14,7 +14,7 @@ export const LIBRARY: Record<string, DuaContent> = {
       fr: "En franchissant la porte",
       ur: "جب گھر سے نکلیں",
     },
-    arabic: ["بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَاَ حَوْلَ وَلَا قُوَّةَ إِلاَّ بِاللَّهِ"],
+    arabic: ["بِسْمِ الِلَّهِ، تَوَكَّلْتُ عَلَى الِلَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِالِلَّهِ"],
     translations: {
       en: "In the name of Allah, I place my trust in Allah, and there is no might nor power except with Allah.",
       fr: "Au nom d'Allah, je place ma confiance en Allah, et il n'y a de force ni de puissance que par Allah.",
@@ -59,9 +59,9 @@ export const LIBRARY: Record<string, DuaContent> = {
       ur: "جب سواری پر سوار ہوں",
     },
     arabic: [
-      "بِسْمِ اللَّهِ، وَالْحَمْدُ للَّهِ",
+      "بِسْمِ الِلَّهِ، وَالْحَمْدُ لِلَّهِ",
       "﴿سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَى رَبِّنَا لَمُنقَلِبُونَ﴾",
-      "الْحَمْدُ لِلَّهِ، الْحَمْدُ لِلَّهِ، الْحَمْدُ لِلَّهِ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، سُبْحَانَكَ اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي فَاغْفِرْ لِي؛ فَإِنَّهُ لاَ يَغْفِرُ الذُّنُوبَ إِلاَّ أَنْتَ",
+      "الْحَمْدُ لِلَّهِ، الْحَمْدُ لِلَّهِ، الْحَمْدُ لِلَّهِ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، سُبْحَانَكَ اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي فَاغْفِرْ لِي؛ فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",
     ],
     translations: {
       en: "In the name of Allah, and all praise is for Allah. Glory be to Him who has placed this at our service, for we could never have mastered it ourselves, and surely to our Lord we shall return. All praise is for Allah, all praise is for Allah, all praise is for Allah. Allah is the Greatest, Allah is the Greatest, Allah is the Greatest. Glory be to You, O Allah. I have wronged my soul, so forgive me, for none forgives sins except You.",
@@ -82,7 +82,7 @@ export const LIBRARY: Record<string, DuaContent> = {
       ur: "سفر میں جب سحر کا وقت ہو",
     },
     arabic: [
-      "سَمَّعَ سَامِعٌ بِحَمْدِ اللَّهِ، وَحُسْنِ بَلاَئِهِ عَلَيْنَا، رَبَّنَا صاحِبْنَا، وَأَفْضِلْ عَلَيْنَا، عَائِذاً بِاللَّهِ مِنَ النَّارِ",
+      "سَمَّعَ سَامِعٌ بِحَمْدِ الِلَّهِ، وَحُسْنِ بَلَائِهِ عَلَيْنَا، رَبَّنَا صَاحِبْنَا، وَأَفْضِلْ عَلَيْنَا، عَائِذًا بِالِلَّهِ مِنَ النَّارِ",
     ],
     translations: {
       en: "Let whoever hears bear witness to our praise of Allah and His goodness towards us. Our Lord, be our companion and show us Your favour. I seek refuge in Allah from the Fire.",
@@ -98,7 +98,7 @@ export const LIBRARY: Record<string, DuaContent> = {
       fr: "En s'arrêtant quelque part pour se reposer",
       ur: "جب سفر میں کسی جگہ ٹھہریں",
     },
-    arabic: ["أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ"],
+    arabic: ["أَعُوذُ بِكَلِمَاتِ الِلَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ"],
     translations: {
       en: "I take refuge in Allah's perfect words from the evil that He has created.",
       fr: "Je cherche refuge dans les paroles parfaites d'Allah contre le mal de ce qu'Il a créé.",
@@ -118,7 +118,7 @@ export const LIBRARY: Record<string, DuaContent> = {
       ur: "جب کوئی بستی یا شہر نظر آئے",
     },
     arabic: [
-      "اللَّهُمَّ رَبَّ السَّمَوَاتِ السَّبْعِ وَمَا أَظْلَلْنَ، وَرَبَّ الأَرَضِينَ السَّبْعِ وَمَا أَقْلَلْنَ، وَرَبَّ الشَّياطِينِ وَمَا أَضْلَلْنَ، وَرَبَّ الرِّيَاحِ وَمَا ذَرَيْنَ، أَسْأَلُكَ خَيْرَ هَذِهِ الْقَرْيَةِ، وَخَيْرَ أَهْلِهَا، وَخَيْرَ مَا فِيهَا، وَأَعُوذُ بِكَ مِنْ شَرِّهَا، وَشَرِّ أَهْلِهَا، وَشَرِّ مَا فِيهَا",
+      "اللَّهُمَّ رَبَّ السَّمَوَاتِ السَّبْعِ وَمَا أَظْلَلْنَ، وَرَبَّ الْأَرَضِينَ السَّبْعِ وَمَا أَقْلَلْنَ، وَرَبَّ الشَّيَاطِينِ وَمَا أَضْلَلْنَ، وَرَبَّ الرِّيَاحِ وَمَا ذَرَيْنَ، أَسْأَلُكَ خَيْرَ هَذِهِ الْقَرْيَةِ، وَخَيْرَ أَهْلِهَا، وَخَيْرَ مَا فِيهَا، وَأَعُوذُ بِكَ مِنْ شَرِّهَا، وَشَرِّ أَهْلِهَا، وَشَرِّ مَا فِيهَا",
     ],
     translations: {
       en: "O Allah, Lord of the seven heavens and all they cover, Lord of the seven earths and all they carry, Lord of the devils and all they mislead, Lord of the winds and all they scatter, I ask You for the good of this town, the good of its people and the good of all that is in it, and I seek refuge in You from its evil, the evil of its people and the evil of all that is in it.",
@@ -135,7 +135,7 @@ export const LIBRARY: Record<string, DuaContent> = {
       ur: "ہر بلندی پر تین بار تکبیر کہنے کے بعد",
     },
     arabic: [
-      "لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ، وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، آيِبُونَ، تَائِبُونَ، عَابِدُونَ، لِرَبِّنا حَامِدُونَ، صَدَقَ اللَّهُ وَعْدَهُ، وَنَصَرَ عَبْدَهُ، وَهَزَمَ الْأَحْزابَ وَحْدَهُ",
+      "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ، وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، آيِبُونَ، تَائِبُونَ، عَابِدُونَ، لِرَبِّنَا حَامِدُونَ، صَدَقَ اللَّهُ وَعْدَهُ، وَنَصَرَ عَبْدَهُ، وَهَزَمَ الْأَحْزَابَ وَحْدَهُ",
     ],
     translations: {
       en: "None has the right to be worshipped except Allah, alone, without partner. To Him belong all sovereignty and praise, and He has power over all things. We return, repenting, worshipping, and praising our Lord. Allah fulfilled His promise, aided His servant, and alone defeated the allied forces.",
@@ -159,7 +159,7 @@ export const LIBRARY: Record<string, DuaContent> = {
       fr: "À dire aussi à celui qui part",
       ur: "رخصت کرتے وقت یہ بھی کہیں",
     },
-    arabic: ["زَوَّدَكَ اللَّهُ التَّقْوَى، وَغَفَرَ ذَنْبَكَ، وَيَسَّرَ لَكَ الخَيْرَ حَيْثُ ما كُنْتَ"],
+    arabic: ["زَوَّدَكَ اللَّهُ التَّقْوَى، وَغَفَرَ ذَنْبَكَ، وَيَسَّرَ لَكَ الْخَيْرَ حَيْثُ مَا كُنْتَ"],
     translations: {
       en: "May Allah give you piety as your provision, forgive your sin, and make good easy for you wherever you are.",
       fr: "Qu'Allah te donne la piété pour provision, qu'Il pardonne ton péché et qu'Il te facilite le bien où que tu sois.",
@@ -174,7 +174,7 @@ export const LIBRARY: Record<string, DuaContent> = {
       fr: "Dit par le voyageur à ceux qui restent",
       ur: "جب مسافر گھر والوں سے رخصت ہو",
     },
-    arabic: ["أَسْتَوْدِعُكُمُ اللَّهَ الَّذِي لاَ تَضِيعُ وَدَائِعُهُ"],
+    arabic: ["أَسْتَوْدِعُكُمُ اللَّهَ الَّذِي لَا تَضِيعُ وَدَائِعُهُ"],
     translations: {
       en: "I entrust you to Allah, whose trusts are never lost.",
       fr: "Je vous confie à Allah, Celui dont les dépôts ne se perdent jamais.",
@@ -185,8 +185,8 @@ export const LIBRARY: Record<string, DuaContent> = {
   "throne-verse": {
     title: { en: "The Throne Verse", fr: "Le verset du Trône", ur: "آیت الکرسی" },
     arabic: [
-      "أَعُوذُ بِاللَّهِ مِنَ الشَّيطَانِ الرَّجِيمِ",
-      "﴿اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ لاَ تَأْخُذُهُ سِنَةٌ وَلاَ نَوْمٌ لَّهُ مَا فِي السَّمَوَاتِ وَمَا فِي الأَرْضِ مَن ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلاَّ بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلاَ يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلاَّ بِمَا شَاء وَسِعَ كُرْسِيُّهُ السَّمَوَاتِ وَالْأَرْضَ وَلاَ يَؤُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ﴾",
+      "أَعُوذُ بِالِلَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ",
+      "﴿اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ لَّهُ مَا فِي السَّمَوَاتِ وَمَا فِي الْأَرْضِ مَن ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ وَسِعَ كُرْسِيُّهُ السَّمَوَاتِ وَالْأَرْضَ وَلَا يَؤُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ﴾",
     ],
     translations: {
       en: "I seek refuge in Allah from Satan, the rejected. Allah, there is no deity except Him, the Ever-Living, the Sustainer of all. Neither drowsiness nor sleep overtakes Him. Everything in the heavens and on the earth belongs to Him. Who can intercede with Him except by His permission? He knows what lies before people and what lies beyond them, while they grasp nothing of His knowledge except what He wills. His Throne extends over the heavens and the earth, and preserving them does not tire Him. He is the Most High, the Magnificent.",
@@ -206,18 +206,18 @@ export const LIBRARY: Record<string, DuaContent> = {
       ur: "تین قل",
     },
     arabic: [
-      "بسم الله الرحمن الرحيم",
+      "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
       "﴿قُلْ هُوَ اللَّهُ أَحَدٌ",
       "اللَّهُ الصَّمَدُ",
       "لَمْ يَلِدْ وَلَمْ يُولَدْ",
-      "وَلَمْ يَكُن لَّهُ كُفُواً أَحَدٌ﴾",
-      "بسم الله الرحمن الرحيم",
+      "وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ﴾",
+      "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
       "﴿قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ",
       "مِن شَرِّ مَا خَلَقَ",
       "وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ",
       "وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ",
       "وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ﴾",
-      "بسم الله الرحمن الرحيم",
+      "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
       "﴿قُلْ أَعُوذُ بِرَبِّ النَّاسِ",
       "مَلِكِ النَّاسِ",
       "إِلَهِ النَّاسِ",
@@ -240,8 +240,8 @@ export const LIBRARY: Record<string, DuaContent> = {
   "morning-kingdom": {
     title: { en: "The morning has come", fr: "Nous voici au matin", ur: "صبح کی دعا" },
     arabic: [
-      "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ،",
-      "رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ،",
+      "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ،",
+      "رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ،",
       "رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ،",
       "رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ",
     ],
@@ -255,8 +255,8 @@ export const LIBRARY: Record<string, DuaContent> = {
   "evening-kingdom": {
     title: { en: "The evening has come", fr: "Nous voici au soir", ur: "شام کی دعا" },
     arabic: [
-      "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ،",
-      "رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذِهِ اللَّيْلَةِ وَخَيرَ مَا بَعْدَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا،",
+      "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ،",
+      "رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا،",
       "رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ،",
       "رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ",
     ],
@@ -302,7 +302,7 @@ export const LIBRARY: Record<string, DuaContent> = {
       ur: "سید الاستغفار",
     },
     arabic: [
-      "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلاَّ أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لاَ يَغْفِرُ الذُّنوبَ إِلاَّ أَنْتَ",
+      "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",
     ],
     translations: {
       en: "O Allah, You are my Lord; none has the right to be worshipped except You. You created me and I am Your servant, and I keep to Your covenant and promise as best I can. I seek refuge in You from the evil of what I have done. I acknowledge Your favour upon me and I acknowledge my sin, so forgive me, for none forgives sins except You.",
@@ -314,7 +314,7 @@ export const LIBRARY: Record<string, DuaContent> = {
   "morning-witness": {
     title: { en: "Bearing witness", fr: "Le témoignage", ur: "گواہی کی دعا" },
     arabic: [
-      "اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلاَئِكَتِكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلاَّ أَنْتَ وَحْدَكَ لاَ شَرِيكَ لَكَ، وَأَنَّ مُحَمَّداً عَبْدُكَ وَرَسُولُكَ",
+      "اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتِكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ",
     ],
     translations: {
       en: "O Allah, I have entered the morning, and I call You, the bearers of Your Throne, Your angels, and all Your creation to witness that You are Allah. None has the right to be worshipped except You alone, without partner, and Muhammad is Your servant and messenger.",
@@ -327,7 +327,7 @@ export const LIBRARY: Record<string, DuaContent> = {
   "evening-witness": {
     title: { en: "Bearing witness", fr: "Le témoignage", ur: "گواہی کی دعا" },
     arabic: [
-      "اللَّهُمَّ إِنِّي أَمْسَيْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلاَئِكَتِكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلاَّ أَنْتَ وَحْدَكَ لاَ شَرِيكَ لَكَ، وَأَنَّ مُحَمَّداً عَبْدُكَ وَرَسُولُكَ",
+      "اللَّهُمَّ إِنِّي أَمْسَيْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتِكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ",
     ],
     translations: {
       en: "O Allah, I have entered the evening, and I call You, the bearers of Your Throne, Your angels, and all Your creation to witness that You are Allah. None has the right to be worshipped except You alone, without partner, and Muhammad is Your servant and messenger.",
@@ -343,7 +343,7 @@ export const LIBRARY: Record<string, DuaContent> = {
       fr: "Gratitude pour chaque bienfait",
       ur: "شکر کی دعا",
     },
-    arabic: ["اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لاَ شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ"],
+    arabic: ["اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ"],
     translations: {
       en: "O Allah, whatever blessing has come to me or to any of Your creation this morning is from You alone, without partner. To You belongs all praise, and to You belongs all thanks.",
       fr: "Ô Allah, tout bienfait qui m'est parvenu ce matin, à moi ou à l'une de Tes créatures, vient de Toi Seul, sans associé. À Toi la louange et à Toi la gratitude.",
@@ -357,7 +357,7 @@ export const LIBRARY: Record<string, DuaContent> = {
       fr: "Gratitude pour chaque bienfait",
       ur: "شکر کی دعا",
     },
-    arabic: ["اللَّهُمَّ مَا أَمْسَى بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لاَ شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ"],
+    arabic: ["اللَّهُمَّ مَا أَمْسَى بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ"],
     translations: {
       en: "O Allah, whatever blessing has come to me or to any of Your creation this evening is from You alone, without partner. To You belongs all praise, and to You belongs all thanks.",
       fr: "Ô Allah, tout bienfait qui m'est parvenu ce soir, à moi ou à l'une de Tes créatures, vient de Toi Seul, sans associé. À Toi la louange et à Toi la gratitude.",
@@ -374,8 +374,8 @@ export const LIBRARY: Record<string, DuaContent> = {
     arabic: [
       "اللَّهُمَّ عَافِنِي فِي بَدَنِي،",
       "اللَّهُمَّ عَافِنِي فِي سَمْعِي،",
-      "اللَّهُمَّ عَافِنِي فِي بَصَرِي، لاَ إِلَهَ إِلاَّ أَنْتَ",
-      "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ، وَالفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ القَبْرِ، لاَ إِلَهَ إِلاَّ أَنْتَ",
+      "اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ",
+      "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ، وَالْفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَهَ إِلَّا أَنْتَ",
     ],
     translations: {
       en: "O Allah, grant my body health, O Allah, grant my hearing health, O Allah, grant my sight health. None has the right to be worshipped except You. O Allah, I take refuge with You from disbelief and poverty, and I take refuge with You from the punishment of the grave. None has the right to be worshipped except You.",
@@ -387,7 +387,7 @@ export const LIBRARY: Record<string, DuaContent> = {
   },
   "allah-suffices": {
     title: { en: "Allah is enough for me", fr: "Allah me suffit", ur: "اللہ مجھے کافی ہے" },
-    arabic: ["حَسْبِيَ اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ عَلَيهِ تَوَكَّلتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ"],
+    arabic: ["حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ"],
     translations: {
       en: "Allah is enough for me. None has the right to be worshipped except Him. In Him I place my trust, and He is the Lord of the mighty Throne.",
       fr: "Allah me suffit. Nul ne mérite d'être adoré sauf Lui. C'est en Lui que je place ma confiance, et Il est le Seigneur du Trône immense.",
@@ -407,10 +407,10 @@ export const LIBRARY: Record<string, DuaContent> = {
       ur: "عفو و عافیت کی دعا",
     },
     arabic: [
-      "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالآخِرَةِ،",
+      "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ،",
       "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ: فِي دِينِي وَدُنْيَايَ وَأَهْلِي، وَمَالِي،",
       "اللَّهُمَّ اسْتُرْ عَوْرَاتِي، وَآمِنْ رَوْعَاتِي،",
-      "اللَّهُمَّ احْفَظْنِي مِنْ بَينِ يَدَيَّ، وَمِنْ خَلْفِي، وَعَنْ يَمِينِي، وَعَنْ شِمَالِي، وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي",
+      "اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ، وَمِنْ خَلْفِي، وَعَنْ يَمِينِي، وَعَنْ شِمَالِي، وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي",
     ],
     translations: {
       en: "O Allah, I ask You for pardon and well-being in this life and the next. O Allah, I ask You for pardon and well-being in my religion, my worldly affairs, my family and my wealth. O Allah, cover my faults and calm my fears. O Allah, guard me from in front and from behind, on my right and on my left, and from above, and I seek refuge in Your greatness from being struck down from beneath.",
@@ -430,7 +430,7 @@ export const LIBRARY: Record<string, DuaContent> = {
       ur: "نفس کے شر سے پناہ",
     },
     arabic: [
-      "اللَّهُمَّ عَالِمَ الغَيْبِ وَالشَّهَادَةِ فَاطِرَ السَّمَوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ الشَّيْطانِ وَشَرَكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءاً، أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ",
+      "اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ فَاطِرَ السَّمَوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ الشَّيْطَانِ وَشَرَكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءًا، أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ",
     ],
     translations: {
       en: "O Allah, Knower of the unseen and the seen, Creator of the heavens and the earth, Lord and Sovereign of all things, I bear witness that none has the right to be worshipped except You. I seek refuge in You from the evil of my soul, from the evil of Satan and his call to associate partners with You, and from bringing harm upon myself or upon another Muslim.",
@@ -445,7 +445,7 @@ export const LIBRARY: Record<string, DuaContent> = {
       fr: "Au nom d'Allah, rien ne nuit",
       ur: "ہر نقصان سے حفاظت کی دعا",
     },
-    arabic: ["بِسْمِ اللَّهِ الَّذِي لاَ يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلاَ فِي السّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ"],
+    arabic: ["بِسْمِ الِلَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ"],
     translations: {
       en: "In the name of Allah, with whose name nothing on earth or in the heavens can cause harm, and He is the All-Hearing, the All-Knowing.",
       fr: "Au nom d'Allah, avec le nom de qui rien ne peut nuire, ni sur terre ni dans le ciel, et Il est l'Audient, l'Omniscient.",
@@ -460,7 +460,7 @@ export const LIBRARY: Record<string, DuaContent> = {
       fr: "Satisfait d'Allah comme Seigneur",
       ur: "اللہ کے رب ہونے پر رضا",
     },
-    arabic: ["رَضِيتُ بِاللَّهِ رَبَّاً، وَبِالْإِسْلاَمِ دِيناً، وَبِمُحَمَّدٍ صلى الله عليه وسلم نَبِيّاً"],
+    arabic: ["رَضِيتُ بِالِلَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا"],
     translations: {
       en: "I am pleased with Allah as Lord, with Islam as religion, and with Muhammad as Prophet.",
       fr: "Je suis satisfait d'Allah comme Seigneur, de l'islam comme religion et de Muhammad, que la paix et les bénédictions d'Allah soient sur lui, comme Prophète.",
@@ -479,7 +479,7 @@ export const LIBRARY: Record<string, DuaContent> = {
       fr: "Ô Vivant, réforme toutes mes affaires",
       ur: "یا حی یا قیوم",
     },
-    arabic: ["يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغيثُ أَصْلِحْ لِي شَأْنِيَ كُلَّهُ وَلاَ تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ"],
+    arabic: ["يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ أَصْلِحْ لِي شَأْنِيَ كُلَّهُ وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ"],
     translations: {
       en: "O Ever-Living, O Sustainer of all, by Your mercy I seek help. Set right all my affairs and do not leave me to myself, even for the blink of an eye.",
       fr: "Ô Vivant, ô Toi qui subsistes par Toi-même, c'est par Ta miséricorde que j'implore secours. Réforme pour moi toutes mes affaires et ne me laisse pas à moi-même, ne serait-ce que le temps d'un clin d'œil.",
@@ -516,7 +516,7 @@ export const LIBRARY: Record<string, DuaContent> = {
   "morning-way-of-islam": {
     title: { en: "Upon the way of Islam", fr: "Sur la voie de l'islam", ur: "فطرتِ اسلام پر" },
     arabic: [
-      "أَصْبَحْنَا عَلَى فِطْرَةِ الْإِسْلاَمِ، وَعَلَى كَلِمَةِ الْإِخْلاَصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ صلى الله عليه وسلم، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ، حَنِيفاً مُسْلِماً وَمَا كَانَ مِنَ الْمُشْرِكِينَ",
+      "أَصْبَحْنَا عَلَى فِطْرَةِ الْإِسْلَامِ، وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ، حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ",
     ],
     translations: {
       en: "We have entered the morning upon the natural way of Islam, the declaration of sincere faith, the religion of our Prophet Muhammad (may Allah's peace and blessings be upon him), and the faith of our forefather Ibrahim, who was upright, a Muslim, and not among those who associate partners with Allah.",
@@ -528,7 +528,7 @@ export const LIBRARY: Record<string, DuaContent> = {
   "evening-way-of-islam": {
     title: { en: "Upon the way of Islam", fr: "Sur la voie de l'islam", ur: "فطرتِ اسلام پر" },
     arabic: [
-      "أَمْسَيْنَا عَلَى فِطْرَةِ الْإِسْلاَمِ، وَعَلَى كَلِمَةِ الْإِخْلاَصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ صلى الله عليه وسلم، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ، حَنِيفاً مُسْلِماً وَمَا كَانَ مِنَ الْمُشْرِكِينَ",
+      "أَمْسَيْنَا عَلَى فِطْرَةِ الْإِسْلَامِ، وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ، حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ",
     ],
     translations: {
       en: "We have entered the evening upon the natural way of Islam, the declaration of sincere faith, the religion of our Prophet Muhammad (may Allah's peace and blessings be upon him), and the faith of our forefather Ibrahim, who was upright, a Muslim, and not among those who associate partners with Allah.",
@@ -539,7 +539,7 @@ export const LIBRARY: Record<string, DuaContent> = {
   },
   "glory-and-praise": {
     title: { en: "Glory and praise", fr: "Gloire et louange", ur: "تسبیح و تحمید" },
-    arabic: ["سُبْحَانَ اللَّهِ وَبِحَمْدِهِ"],
+    arabic: ["سُبْحَانَ الِلَّهِ وَبِحَمْدِهِ"],
     translations: {
       en: "Glory be to Allah, and praise be to Him.",
       fr: "Gloire et louange à Allah.",
@@ -550,7 +550,7 @@ export const LIBRARY: Record<string, DuaContent> = {
   },
   "none-but-allah": {
     title: { en: "None but Allah, alone", fr: "Nul autre qu'Allah, Seul", ur: "کلمۂ توحید" },
-    arabic: ["لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ"],
+    arabic: ["لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ"],
     translations: {
       en: "None has the right to be worshipped except Allah, alone, without partner. To Him belong all sovereignty and praise, and He has power over all things.",
       fr: "Nul ne mérite d'être adoré sauf Allah, Seul, sans associé. À Lui la royauté, à Lui la louange, et Il est capable de toute chose.",
@@ -569,7 +569,7 @@ export const LIBRARY: Record<string, DuaContent> = {
       fr: "Gloire sans mesure",
       ur: "مخلوق کی تعداد کے برابر تسبیح",
     },
-    arabic: ["سُبْحَانَ اللَّهِ وَبِحَمْدِهِ: عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ"],
+    arabic: ["سُبْحَانَ الِلَّهِ وَبِحَمْدِهِ: عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ"],
     translations: {
       en: "Glory be to Allah, and praise be to Him, as many times as the number of His creation, as much as pleases Him, as heavy as His Throne, and as much as the ink of His words.",
       fr: "Gloire et louange à Allah, autant que le nombre de Ses créatures, autant qu'il Lui plaît, autant que le poids de Son Trône et autant que l'encre de Ses paroles.",
@@ -585,7 +585,7 @@ export const LIBRARY: Record<string, DuaContent> = {
       fr: "Après la prière de l'aube",
       ur: "نمازِ فجر کے بعد",
     },
-    arabic: ["اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْماً نَافِعاً، وَرِزْقاً طَيِّباً، وَعَمَلاً مُتَقَبَّلاً"],
+    arabic: ["اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا"],
     translations: {
       en: "O Allah, I ask You for knowledge that benefits, provision that is good, and deeds that are accepted.",
       fr: "Ô Allah, je Te demande une science utile, une subsistance bonne et pure, et des œuvres agréées.",
@@ -614,7 +614,7 @@ export const LIBRARY: Record<string, DuaContent> = {
       fr: "Refuge dans les paroles parfaites d'Allah",
       ur: "اللہ کے کامل کلمات کی پناہ",
     },
-    arabic: ["أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ"],
+    arabic: ["أَعُوذُ بِكَلِمَاتِ الِلَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ"],
     translations: {
       en: "I take refuge in Allah's perfect words from the evil He has created.",
       fr: "Je cherche refuge dans les paroles parfaites d'Allah contre le mal de ce qu'Il a créé.",
@@ -641,7 +641,7 @@ export const LIBRARY: Record<string, DuaContent> = {
       fr: "De l'entrée en ihram jusqu'au début du Tawaf",
       ur: "احرام باندھنے سے طواف شروع کرنے تک",
     },
-    arabic: ["لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لاَ شَرِيكَ لَكَ لَبَّيْكَ،", "إِنَّ الْحَمْدَ، وَالنِّعْمَةَ، لَكَ وَالْمُلْكَ، لاَ شَرِيكَ لَكَ"],
+    arabic: ["لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ،", "إِنَّ الْحَمْدَ، وَالنِّعْمَةَ، لَكَ وَالْمُلْكَ، لَا شَرِيكَ لَكَ"],
     translations: {
       en: "Here I am, O Allah, here I am. Here I am, You have no partner, here I am. Truly all praise, grace and sovereignty belong to You. You have no partner.",
       fr: "Me voici, ô Allah, me voici. Me voici, Tu n'as aucun associé, me voici. Certes la louange, le bienfait et la royauté T'appartiennent. Tu n'as aucun associé.",
@@ -656,7 +656,7 @@ export const LIBRARY: Record<string, DuaContent> = {
       fr: "Tawaf : chaque fois que l'on arrive à la Pierre noire",
       ur: "طواف: ہر بار جب حجرِ اسود کے سامنے آئیں",
     },
-    arabic: ["اللَّهُ أَكْبَرُ"],
+    arabic: ["اللَّهُ أَكْبَرُ"],
     translations: {
       en: "Allah is the Greatest.",
       fr: "Allah est le Plus Grand.",
@@ -675,7 +675,7 @@ export const LIBRARY: Record<string, DuaContent> = {
       fr: "Tawaf : sur ce tronçon à chaque tour. Ailleurs, invoquez librement",
       ur: "طواف: ہر چکر میں اس حصے پر۔ باقی طواف میں جو دعا چاہیں مانگیں",
     },
-    arabic: ["﴿رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ﴾"],
+    arabic: ["﴿رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ﴾"],
     translations: {
       en: "Our Lord, give us what is good in this world and what is good in the Hereafter, and protect us from the punishment of the Fire.",
       fr: "Notre Seigneur, accorde-nous le bien ici-bas et le bien dans l'au-delà, et préserve-nous du châtiment du Feu.",
@@ -694,7 +694,7 @@ export const LIBRARY: Record<string, DuaContent> = {
       fr: "Après le Tawaf, en allant prier deux rak'at derrière lui",
       ur: "طواف کے بعد، اس کے پیچھے دو رکعت پڑھنے جاتے ہوئے",
     },
-    arabic: ["﴿وَاتَّخِذُوا مِنْ مَقَامِ إِبْرَاهِيمَ مُصَلًّى﴾"],
+    arabic: ["﴿وَاتَّخِذُوا مِنْ مَقَامِ إِبْرَاهِيمَ مُصَلًّى﴾"],
     translations: {
       en: "And take the Station of Ibrahim as a place of prayer.",
       fr: "Et prenez la Station d'Ibrahim comme lieu de prière.",
@@ -713,7 +713,7 @@ export const LIBRARY: Record<string, DuaContent> = {
       fr: "Sa'i : une seule fois, en approchant de Safa pour commencer",
       ur: "سعی: ایک بار، جب شروع کرنے کے لیے صفا کے قریب آئیں",
     },
-    arabic: ["﴿إِنَّ الصَّفَا وَالْمَرْوَةَ مِنْ شَعَآئِرِ اللَّهِ﴾", "أَبْدَأُ بِمَا بَدَأَ اللَّهُ بِهِ"],
+    arabic: ["﴿إِنَّ الصَّفَا وَالْمَرْوَةَ مِنْ شَعَائِرِ اللَّهِ﴾", "أَبْدَأُ بِمَا بَدَأَ اللَّهُ بِهِ"],
     translations: {
       en: "Indeed, Safa and Marwah are among the symbols of Allah. I begin with what Allah began with.",
       fr: "Certes, Safa et Marwa font partie des rites sacrés d'Allah. Je commence par ce par quoi Allah a commencé.",
@@ -733,9 +733,9 @@ export const LIBRARY: Record<string, DuaContent> = {
       ur: "سعی: ہر پہاڑی پر قبلہ رخ ہو کر، درمیان میں اپنی دعا مانگیں",
     },
     arabic: [
-      "لَا إِلَهَ إِلَّا اللَّهُ، اللَّهُ أَكْبَرُ",
-      "لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ،",
-      "لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ، أَنْجَزَ وَعْدَهُ، وَنَصَرَ عَبْدَهُ، وَهَزَمَ الْأَحْزَابَ وَحْدَهُ",
+      "لَا إِلَهَ إِلَّا اللَّهُ، اللَّهُ أَكْبَرُ",
+      "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ،",
+      "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ، أَنْجَزَ وَعْدَهُ، وَنَصَرَ عَبْدَهُ، وَهَزَمَ الْأَحْزَابَ وَحْدَهُ",
     ],
     translations: {
       en: "There is no god worthy of worship except Allah. Allah is the Greatest. There is no god worthy of worship except Allah alone, without partner. To Him belongs all dominion and to Him belongs all praise, and He has power over all things. There is no god worthy of worship except Allah alone. He fulfilled His promise, supported His servant, and defeated the allied forces alone.",

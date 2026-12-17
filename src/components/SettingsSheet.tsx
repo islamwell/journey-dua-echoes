@@ -1,5 +1,5 @@
-import { Leaf, Moon, Settings as SettingsIcon, Sun, TreePalm } from "lucide-react";
-import type { ReactNode } from "react";
+import { Check, Download, Leaf, Moon, Settings as SettingsIcon, Sun, TreePalm } from "lucide-react";
+import { useState, type ReactNode } from "react";
 
 import { PalmCollection } from "@/components/PalmCollection";
 import {
@@ -11,9 +11,17 @@ import {
 } from "@/components/ui/sheet";
 import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
+import { usePwaInstall } from "@/hooks/use-pwa-install";
 import { LANG_NAMES, useStrings } from "@/i18n/strings";
 import { cn } from "@/lib/utils";
-import { LANGS, translationChoice, SCALE_MAX, SCALE_MIN, SCALE_STEP } from "@/settings/core";
+import {
+  LANGS,
+  translationChoice,
+  SCALE_MAX,
+  SCALE_MIN,
+  SCALE_STEP,
+  type ArabicFont,
+} from "@/settings/core";
 import { useSettings } from "@/settings/settings";
 
 const label =
@@ -66,6 +74,13 @@ function Segmented<T extends string>({
 export function SettingsSheet() {
   const { settings, update, reset } = useSettings();
   const { t, dir } = useStrings();
+  const { isInstalled, isIos, promptInstall } = usePwaInstall();
+  const [showInstallHint, setShowInstallHint] = useState(false);
+
+  const handleInstall = async () => {
+    const result = await promptInstall();
+    setShowInstallHint(result === "manual");
+  };
 
   return (
     <Sheet>
@@ -120,26 +135,16 @@ export function SettingsSheet() {
             </div>
           </Section>
 
-          <Section title={t.view}>
-            <Segmented
-              name={t.view}
-              value={settings.view === "normal" ? settings.theme : settings.view}
-              onChange={(choice) =>
-                choice === "light" || choice === "dark"
-                  ? update({ view: "normal", theme: choice })
-                  : update({ view: choice })
-              }
+          <Section title={t.arabicFont}>
+            <Segmented<ArabicFont>
+              name={t.arabicFont}
+              value={settings.arabicFont}
+              onChange={(arabicFont) => update({ arabicFont })}
               options={[
-                { value: "light", label: t.light, icon: <Sun className="size-4 shrink-0" /> },
-                { value: "dark", label: t.dark, icon: <Moon className="size-4 shrink-0" /> },
-                { value: "nature", label: t.nature, icon: <Leaf className="size-4 shrink-0" /> },
-                { value: "palm", label: t.palm, icon: <TreePalm className="size-4 shrink-0" /> },
+                { value: "indopak", label: t.fontIndopak },
+                { value: "uthmani", label: t.fontUthmani },
               ]}
             />
-          </Section>
-
-          <Section title={t.palmBackgrounds}>
-            <PalmCollection />
           </Section>
 
           <Section title={t.arabicSize}>
@@ -209,6 +214,55 @@ export function SettingsSheet() {
             </div>
           </Section>
 
+          <Section title={t.view}>
+            <Segmented
+              name={t.view}
+              value={settings.view === "normal" ? settings.theme : settings.view}
+              onChange={(choice) =>
+                choice === "light" || choice === "dark"
+                  ? update({ view: "normal", theme: choice })
+                  : update({ view: choice })
+              }
+              options={[
+                { value: "light", label: t.light, icon: <Sun className="size-4 shrink-0" /> },
+                { value: "dark", label: t.dark, icon: <Moon className="size-4 shrink-0" /> },
+                { value: "nature", label: t.nature, icon: <Leaf className="size-4 shrink-0" /> },
+                { value: "palm", label: t.palm, icon: <TreePalm className="size-4 shrink-0" /> },
+              ]}
+            />
+          </Section>
+
+          {settings.view === "palm" && (
+            <Section title={t.palmBackgrounds}>
+              <PalmCollection />
+            </Section>
+          )}
+
+          <Section title={t.installApp}>
+            {isInstalled ? (
+              <div className="flex min-h-11 items-center gap-2 text-sm font-medium text-primary ur:font-urdu ur:text-base">
+                <Check className="size-4 shrink-0" />
+                <span>{t.appInstalled}</span>
+              </div>
+            ) : (
+              <div>
+                <button
+                  type="button"
+                  onClick={() => void handleInstall()}
+                  className="press bg-gradient-primary inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full px-4 text-sm font-semibold text-primary-foreground shadow-soft ur:font-urdu ur:text-base"
+                >
+                  <Download className="size-4 shrink-0" />
+                  <span>{t.installApp}</span>
+                </button>
+                {showInstallHint && (
+                  <p className="mt-2 text-xs leading-relaxed text-muted-foreground ur:font-urdu ur:text-sm ur:leading-loose">
+                    {isIos ? t.installIosHint : t.installBrowserHint}
+                  </p>
+                )}
+              </div>
+            )}
+          </Section>
+
           <div className="border-t border-border pt-4 text-center">
             <button
               type="button"
@@ -221,7 +275,7 @@ export function SettingsSheet() {
               dir="ltr"
               className="mt-3 text-center text-[11px] leading-tight text-muted-foreground/70"
             >
-              v1.0.6 (updated 2026-12-17 22:46)
+              v1.0.7 (updated 2026-12-17 23:24)
             </footer>
           </div>
         </div>

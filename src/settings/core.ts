@@ -2,12 +2,14 @@ import type { Lang, TranslationLang } from "@/data/duas";
 
 export type ViewMode = "normal" | "nature" | "palm";
 export type Theme = "light" | "dark";
+export type ArabicFont = "indopak" | "uthmani";
 
 export interface Settings {
   /** Translations shown under the Arabic, matching the selected language, or hidden. */
   translations: TranslationLang[];
   /** Language of the app's own labels. */
   uiLang: Lang;
+  arabicFont: ArabicFont;
   arabicScale: number;
   translationScale: number;
   /** When a dua ends, carry on to the next one. */
@@ -26,6 +28,7 @@ export const STORAGE_KEY = "safar-settings";
 export const DEFAULTS: Settings = {
   translations: ["en"],
   uiLang: "en",
+  arabicFont: "indopak",
   arabicScale: 1,
   translationScale: 1,
   continuous: true,
@@ -49,6 +52,7 @@ export function parseSettings(raw: unknown, fallback: Settings = DEFAULTS): Sett
   const theme = r["theme"];
   const continuous = r["continuous"];
   const uiLang = r["uiLang"];
+  const arabicFont = r["arabicFont"];
   return {
     translations: (
       Array.isArray(translations)
@@ -58,6 +62,8 @@ export function parseSettings(raw: unknown, fallback: Settings = DEFAULTS): Sett
       ? [isLang(uiLang) ? uiLang : fallback.uiLang]
       : [],
     uiLang: isLang(uiLang) ? uiLang : fallback.uiLang,
+    arabicFont:
+      arabicFont === "uthmani" || arabicFont === "indopak" ? arabicFont : fallback.arabicFont,
     arabicScale: clampScale(r["arabicScale"], fallback.arabicScale),
     translationScale: clampScale(r["translationScale"], fallback.translationScale),
     continuous: typeof continuous === "boolean" ? continuous : fallback.continuous,

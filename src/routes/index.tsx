@@ -5,7 +5,6 @@ import { useEffect, useRef, useState } from "react";
 
 import { useAudioPlayer } from "@/audio/player";
 import { DuaSlide } from "@/components/DuaSlide";
-import { CategoryTabs } from "@/components/CategoryTabs";
 import { DUAS, duasIn, getDua, type Category } from "@/data/duas";
 import { useReadingActivity } from "@/hooks/use-reading-activity";
 import { useStrings } from "@/i18n/strings";
@@ -41,22 +40,14 @@ const arrow =
 
 function ReadPage() {
   const search = Route.useSearch();
-  const navigate = Route.useNavigate();
   const { current } = useAudioPlayer();
 
   // Open on the dua in the link, otherwise on whatever the player has loaded.
   const activeId = search.dua ?? current.id;
   const category = getDua(activeId).category;
 
-  const openSection = (next: Category) => {
-    const first = duasIn(next)[0];
-    if (!first || next === category) return;
-    void navigate({ to: ".", search: { dua: first.id }, replace: true, resetScroll: false });
-  };
-
   return (
     <div className="flex h-full flex-col">
-      <CategoryTabs value={category} onChange={openSection} />
       <Carousel key={category} category={category} startId={activeId} requestedId={search.dua} />
     </div>
   );

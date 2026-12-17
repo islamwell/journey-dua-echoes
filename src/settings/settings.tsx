@@ -25,6 +25,7 @@ function applyToDocument(s: Settings) {
   const d = document.documentElement;
   d.classList.toggle("dark", s.theme === "dark");
   d.dataset["view"] = s.view;
+  d.dataset["arabicFont"] = s.arabicFont;
   d.dataset["ui"] = s.uiLang;
   d.lang = s.uiLang;
   d.style.setProperty("--arabic-scale", String(s.arabicScale));

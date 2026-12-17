@@ -1,14 +1,16 @@
-import { Link, useRouterState } from "@tanstack/react-router";
+import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { BookOpen, Headphones } from "lucide-react";
 import { useState, type ReactNode } from "react";
 
+import { useAudioPlayer } from "@/audio/player";
+import { CategoryTabs } from "@/components/CategoryTabs";
 import { NatureScene } from "@/components/NatureScene";
 import { PalmReward } from "@/components/PalmReward";
 import { PalmScene } from "@/components/PalmScene";
 import { PlayerBar } from "@/components/PlayerBar";
 import { SettingsSheet } from "@/components/SettingsSheet";
+import { DUAS, duasIn, getDua, isCategory, type Category } from "@/data/duas";
 import { useStrings } from "@/i18n/strings";
-import { cn } from "@/lib/utils";
 import { usePalmActions } from "@/palm/progress";
 import { useSettings } from "@/settings/settings";
 
@@ -20,7 +22,35 @@ export function AppShell({ children }: { children: ReactNode }) {
   const { ready: palmReady } = usePalmActions();
   const { t, dir } = useStrings();
   const [playerMinimized, setPlayerMinimized] = useState(false);
-  const onListen = useRouterState({ select: (s) => s.location.pathname.startsWith("/listen") });
+  const navigate = useNavigate();
+  const { current } = useAudioPlayer();
+  const { pathname, search } = useRouterState({
+    select: (s) => ({
+      pathname: s.location.pathname,
+      search: s.location.search as Record<string, unknown>,
+    }),
+  });
+  const onListen = pathname.startsWith("/listen");
+  const catParam = search["cat"];
+  const duaParam = search["dua"];
+  const activeCategory: Category = onListen
+    ? isCategory(catParam)
+      ? catParam
+      : current.category
+    : getDua(
+        typeof duaParam === "string" && DUAS.some((d) => d.id === duaParam) ? duaParam : current.id,
+      ).category;
+
+  const handleCategoryChange = (next: Category) => {
+    if (next === activeCategory) return;
+    if (onListen) {
+      void navigate({ to: "/listen", search: { cat: next }, replace: true });
+      return;
+    }
+    const first = duasIn(next)[0];
+    if (first)
+      void navigate({ to: "/", search: { dua: first.id }, replace: true, resetScroll: false });
+  };
 
   return (
     <div
@@ -34,15 +64,13 @@ export function AppShell({ children }: { children: ReactNode }) {
       <PalmReward />
 
       <header className="pt-safe relative z-10 shrink-0">
-        <div className="flex h-14 items-center justify-between px-5 short:h-12">
-          <div className="flex items-baseline gap-3">
-            <span className="text-scene text-lg font-semibold tracking-tight text-primary nature:text-foreground">
-              NurulQuran Dua
-            </span>
-            <span lang="ur" className="font-urdu text-base leading-none text-muted-foreground">
-              نور القرآن دعا
-            </span>
-          </div>
+        <div className="flex h-14 items-center justify-between gap-1.5 px-3 short:h-12">
+          <img
+            src="/icons/nq-logo.png"
+            alt="NurulQuran"
+            className="h-8 w-auto shrink-0 rounded-md object-contain short:h-7"
+          />
+          <CategoryTabs value={activeCategory} onChange={handleCategoryChange} />
           <SettingsSheet />
         </div>
       </header>
@@ -51,33 +79,28 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       <div
         data-player-minimized={playerMinimized}
-        className="relative z-10 shrink-0 border-t border-border bg-surface backdrop-blur-xl nature:rounded-t-3xl palm:rounded-t-3xl"
+        className="pb-safe relative z-10 shrink-0 border-t border-border bg-surface backdrop-blur-xl nature:rounded-t-3xl palm:rounded-t-3xl"
       >
         <PlayerBar minimized={playerMinimized} onMinimizedChange={setPlayerMinimized} />
-        <nav aria-label="Main" className="pb-safe relative flex border-t border-border/60">
-          <span
-            aria-hidden
-            className="absolute top-0 h-0.5 w-1/2 px-10 transition-[inset-inline-start] duration-300 ease-out"
-            style={{ insetInlineStart: onListen ? "50%" : "0%" }}
-          >
-            <span className="bg-gradient-progress shadow-glow block h-full rounded-full" />
-          </span>
-          <Link
-            to="/"
-            activeOptions={{ exact: true, includeSearch: false }}
-            className={cn(tabClass, playerMinimized && "min-h-9 flex-row gap-1.5 short:min-h-9")}
-          >
-            <BookOpen className={playerMinimized ? "size-4" : "size-5"} />
-            {t.read}
-          </Link>
-          <Link
-            to="/listen"
-            className={cn(tabClass, playerMinimized && "min-h-9 flex-row gap-1.5 short:min-h-9")}
-          >
-            <Headphones className={playerMinimized ? "size-4" : "size-5"} />
-            {t.listen}
-          </Link>
-        </nav>
+        {!playerMinimized && (
+          <nav aria-label="Main" className="relative flex border-t border-border/60">
+            <span
+              aria-hidden
+              className="absolute top-0 h-0.5 w-1/2 px-10 transition-[inset-inline-start] duration-300 ease-out"
+              style={{ insetInlineStart: onListen ? "50%" : "0%" }}
+            >
+              <span className="bg-gradient-progress shadow-glow block h-full rounded-full" />
+            </span>
+            <Link to="/" activeOptions={{ exact: true, includeSearch: false }} className={tabClass}>
+              <BookOpen className="size-5" />
+              {t.read}
+            </Link>
+            <Link to="/listen" className={tabClass}>
+              <Headphones className="size-5" />
+              {t.listen}
+            </Link>
+          </nav>
+        )}
       </div>
     </div>
   );
