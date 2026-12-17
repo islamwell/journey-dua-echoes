@@ -1,4 +1,14 @@
-import { Loader2, Pause, Play, Repeat1, SkipBack, SkipForward } from "lucide-react";
+import {
+  ChevronDown,
+  ChevronUp,
+  Loader2,
+  Pause,
+  Play,
+  Repeat1,
+  SkipBack,
+  SkipForward,
+} from "lucide-react";
+import { useState } from "react";
 
 import { arabicOpening, formatTime, useAudioPlayer, useAudioTime } from "@/audio/player";
 import { Slider } from "@/components/ui/slider";
@@ -13,12 +23,89 @@ export function PlayerBar() {
   const p = useAudioPlayer();
   const { time, duration } = useAudioTime();
   const { t, lang } = useStrings();
+  const [minimized, setMinimized] = useState(false);
   const { list, index } = sectionOf(p.current.id);
   const max = duration || 1;
+  const progress = duration > 0 ? Math.min(100, (time / duration) * 100) : 0;
+
+  if (minimized) {
+    return (
+      <section aria-label={t.player} data-minimized="true" className="px-4 py-2 short:py-1.5">
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => p.toggle()}
+            aria-label={p.isPlaying ? t.pause : t.play}
+            className={cn(
+              "press bg-gradient-primary grid size-10 shrink-0 place-items-center rounded-full text-primary-foreground shadow-soft short:size-9",
+              p.isPlaying && "animate-halo",
+            )}
+          >
+            {p.isLoading ? (
+              <Loader2 className="size-4 animate-spin" />
+            ) : p.isPlaying ? (
+              <Pause key="pause" className="animate-pop size-4 fill-current" />
+            ) : (
+              <Play key="play" className="animate-pop size-4 translate-x-0.5 fill-current" />
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setMinimized(false)}
+            aria-label={t.expandPlayer}
+            aria-expanded={false}
+            className="press flex min-w-0 flex-1 items-center gap-2 rounded-xl py-0.5 text-start focus-visible:outline-2 focus-visible:outline-ring"
+          >
+            <span className="min-w-0 flex-1">
+              <span
+                key={p.current.id}
+                lang={lang}
+                className="block truncate text-sm font-semibold text-foreground ur:font-urdu ur:text-base ur:leading-loose"
+                data-testid="player-title"
+              >
+                {p.current.title[lang]}
+              </span>
+              {p.hasError ? (
+                <span className="block truncate text-xs text-muted-foreground ur:font-urdu ur:text-sm ur:leading-loose">
+                  {t.playError}
+                </span>
+              ) : (
+                <span
+                  aria-hidden
+                  className="mt-1 block h-1 w-full overflow-hidden rounded-full bg-border/60"
+                >
+                  <span
+                    className="bg-gradient-progress block h-full rounded-full transition-[width] duration-150 ease-out"
+                    style={{ width: `${progress}%` }}
+                  />
+                </span>
+              )}
+            </span>
+
+            <span dir="ltr" className="shrink-0 text-xs tabular-nums text-muted-foreground">
+              <span data-testid="player-time">{formatTime(time)}</span> / {formatTime(duration)}
+            </span>
+
+            <span
+              aria-hidden
+              className="grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground hover:bg-accent"
+            >
+              <ChevronUp className="size-5" />
+            </span>
+          </button>
+        </div>
+      </section>
+    );
+  }
 
   return (
-    <section aria-label={t.player} className="px-4 pt-3 pb-2 short:pt-2 short:pb-1">
-      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-3">
+    <section
+      aria-label={t.player}
+      data-minimized="false"
+      className="px-4 pt-3 pb-2 short:pt-2 short:pb-1"
+    >
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
         <div className="min-w-0">
           <p
             key={p.current.id}
@@ -43,9 +130,20 @@ export function PlayerBar() {
             )}
           </p>
         </div>
-        <p dir="ltr" className="shrink-0 text-xs tabular-nums text-muted-foreground">
-          <span data-testid="player-time">{formatTime(time)}</span> / {formatTime(duration)}
-        </p>
+        <div className="flex shrink-0 flex-col items-end gap-0.5">
+          <button
+            type="button"
+            onClick={() => setMinimized(true)}
+            aria-label={t.minimizePlayer}
+            aria-expanded={true}
+            className="press -me-1.5 -mt-1.5 grid size-9 place-items-center rounded-full text-muted-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring"
+          >
+            <ChevronDown className="size-5" />
+          </button>
+          <p dir="ltr" className="text-xs tabular-nums text-muted-foreground">
+            <span data-testid="player-time">{formatTime(time)}</span> / {formatTime(duration)}
+          </p>
+        </div>
       </div>
 
       {/* Playback controls keep one direction in every language, like a music player. */}

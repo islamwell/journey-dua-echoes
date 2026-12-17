@@ -67,7 +67,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           </Link>
         </nav>
         <footer className="pb-safe px-4 pb-1 text-center text-[10px] leading-tight text-muted-foreground/70">
-          v1.0.3 (updated 2026-12-17 14:49)
+          v1.0.4 (updated 2026-12-17 21:16)
         </footer>
       </div>
     </div>
