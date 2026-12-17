@@ -19,11 +19,19 @@ import { cn } from "@/lib/utils";
 const smallButton =
   "press grid size-11 shrink-0 place-items-center rounded-full text-muted-foreground hover:bg-accent disabled:opacity-35";
 
-export function PlayerBar() {
+export function PlayerBar({
+  minimized: controlledMinimized,
+  onMinimizedChange,
+}: {
+  minimized?: boolean;
+  onMinimizedChange?: (minimized: boolean) => void;
+} = {}) {
   const p = useAudioPlayer();
   const { time, duration } = useAudioTime();
   const { t, lang } = useStrings();
-  const [minimized, setMinimized] = useState(false);
+  const [uncontrolledMinimized, setUncontrolledMinimized] = useState(false);
+  const minimized = controlledMinimized ?? uncontrolledMinimized;
+  const setMinimized = onMinimizedChange ?? setUncontrolledMinimized;
   const { list, index } = sectionOf(p.current.id);
   const max = duration || 1;
   const progress = duration > 0 ? Math.min(100, (time / duration) * 100) : 0;
@@ -55,7 +63,7 @@ export function PlayerBar() {
             onClick={() => setMinimized(false)}
             aria-label={t.expandPlayer}
             aria-expanded={false}
-            className="press flex min-w-0 flex-1 items-center gap-2 rounded-xl py-0.5 text-start focus-visible:outline-2 focus-visible:outline-ring"
+            className="flex min-w-0 flex-1 items-center gap-2 rounded-xl py-0.5 text-start transition-colors hover:bg-accent/60 active:bg-accent focus-visible:outline-2 focus-visible:outline-ring"
           >
             <span className="min-w-0 flex-1">
               <span
@@ -136,7 +144,7 @@ export function PlayerBar() {
             onClick={() => setMinimized(true)}
             aria-label={t.minimizePlayer}
             aria-expanded={true}
-            className="press -me-1.5 -mt-1.5 grid size-9 place-items-center rounded-full text-muted-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring"
+            className="-me-1.5 -mt-1.5 grid size-9 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-accent active:bg-accent/80 focus-visible:outline-2 focus-visible:outline-ring"
           >
             <ChevronDown className="size-5" />
           </button>

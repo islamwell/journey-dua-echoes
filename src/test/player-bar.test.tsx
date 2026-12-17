@@ -65,6 +65,7 @@ describe("PlayerBar", () => {
 
     const minimizeButton = screen.getByRole("button", { name: "Minimize audio player" });
     expect(minimizeButton).toHaveAttribute("aria-expanded", "true");
+    expect(minimizeButton).not.toHaveClass("press");
 
     expect(screen.getByTestId("player-title")).toBeInTheDocument();
     expect(screen.getByTestId("player-opening")).toBeInTheDocument();
@@ -98,6 +99,7 @@ describe("PlayerBar", () => {
 
     const expandButton = screen.getByRole("button", { name: "Expand audio player" });
     expect(expandButton).toHaveAttribute("aria-expanded", "false");
+    expect(expandButton).not.toHaveClass("press");
 
     // Expand back to full player
     fireEvent.click(expandButton);
@@ -108,6 +110,31 @@ describe("PlayerBar", () => {
     );
     expect(screen.getByRole("slider", { name: "Position" })).toBeInTheDocument();
     expect(screen.getByTestId("player-opening")).toBeInTheDocument();
+  });
+
+  it("supports controlled minimized state via props", () => {
+    const onMinimizedChange = vi.fn();
+    const { rerender } = render(
+      <SettingsProvider>
+        <PlayerBar minimized={false} onMinimizedChange={onMinimizedChange} />
+      </SettingsProvider>,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "Minimize audio player" }));
+    expect(onMinimizedChange).toHaveBeenCalledWith(true);
+
+    rerender(
+      <SettingsProvider>
+        <PlayerBar minimized={true} onMinimizedChange={onMinimizedChange} />
+      </SettingsProvider>,
+    );
+
+    expect(screen.getByRole("region", { name: "Audio player" })).toHaveAttribute(
+      "data-minimized",
+      "true",
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Expand audio player" }));
+    expect(onMinimizedChange).toHaveBeenCalledWith(false);
   });
 
   it("defines minimizePlayer and expandPlayer strings for all languages", () => {

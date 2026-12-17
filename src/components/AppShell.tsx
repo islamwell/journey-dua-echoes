@@ -1,6 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { BookOpen, Headphones } from "lucide-react";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 
 import { NatureScene } from "@/components/NatureScene";
 import { PalmReward } from "@/components/PalmReward";
@@ -8,6 +8,7 @@ import { PalmScene } from "@/components/PalmScene";
 import { PlayerBar } from "@/components/PlayerBar";
 import { SettingsSheet } from "@/components/SettingsSheet";
 import { useStrings } from "@/i18n/strings";
+import { cn } from "@/lib/utils";
 import { usePalmActions } from "@/palm/progress";
 import { useSettings } from "@/settings/settings";
 
@@ -18,6 +19,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const { settings, ready: settingsReady } = useSettings();
   const { ready: palmReady } = usePalmActions();
   const { t, dir } = useStrings();
+  const [playerMinimized, setPlayerMinimized] = useState(false);
   const onListen = useRouterState({ select: (s) => s.location.pathname.startsWith("/listen") });
 
   return (
@@ -47,8 +49,11 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       <main className="relative z-10 min-h-0 flex-1">{children}</main>
 
-      <div className="relative z-10 shrink-0 border-t border-border bg-surface backdrop-blur-xl nature:rounded-t-3xl palm:rounded-t-3xl">
-        <PlayerBar />
+      <div
+        data-player-minimized={playerMinimized}
+        className="relative z-10 shrink-0 border-t border-border bg-surface backdrop-blur-xl nature:rounded-t-3xl palm:rounded-t-3xl"
+      >
+        <PlayerBar minimized={playerMinimized} onMinimizedChange={setPlayerMinimized} />
         <nav aria-label="Main" className="relative flex border-t border-border/60">
           <span
             aria-hidden
@@ -57,17 +62,24 @@ export function AppShell({ children }: { children: ReactNode }) {
           >
             <span className="bg-gradient-progress shadow-glow block h-full rounded-full" />
           </span>
-          <Link to="/" activeOptions={{ exact: true, includeSearch: false }} className={tabClass}>
-            <BookOpen className="size-5" />
+          <Link
+            to="/"
+            activeOptions={{ exact: true, includeSearch: false }}
+            className={cn(tabClass, playerMinimized && "min-h-9 flex-row gap-1.5 short:min-h-9")}
+          >
+            <BookOpen className={playerMinimized ? "size-4" : "size-5"} />
             {t.read}
           </Link>
-          <Link to="/listen" className={tabClass}>
-            <Headphones className="size-5" />
+          <Link
+            to="/listen"
+            className={cn(tabClass, playerMinimized && "min-h-9 flex-row gap-1.5 short:min-h-9")}
+          >
+            <Headphones className={playerMinimized ? "size-4" : "size-5"} />
             {t.listen}
           </Link>
         </nav>
         <footer className="pb-safe px-4 pb-1 text-center text-[10px] leading-tight text-muted-foreground/70">
-          v1.0.4 (updated 2026-12-17 21:16)
+          v1.0.5 (updated 2026-12-17 21:44)
         </footer>
       </div>
     </div>
