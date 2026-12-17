@@ -1,0 +1,582 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+@import "@fontsource-variable/inter";
+
+@custom-variant dark (&:is(.dark *));
+/* Nature and Palm Tree views, and the Urdu app language. */
+@custom-variant nature (&:is([data-view="nature"] *));
+@custom-variant palm (&:is([data-view="palm"] *));
+@custom-variant ur (&:is([data-ui="ur"] *));
+/* Short screens (small preview windows, landscape phones): tighter chrome, more room to read. */
+@custom-variant short (@media (max-height: 700px));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@font-face {
+  font-family: "PDMS Saleem QuranFont";
+  src: url("/fonts/pdms-saleem-quranfont.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Jameel Noori Nastaleeq";
+  src: url("/fonts/jameel-noori-nastaleeq.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+@theme inline {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  /* Strict script pairing: Arabic is never Nastaleeq, Urdu is never Naskh. */
+  --font-arabic: "PDMS Saleem QuranFont", serif;
+  --font-urdu: "Jameel Noori Nastaleeq", serif;
+  --color-sand: var(--sand);
+  --color-sand-foreground: var(--sand-foreground);
+  --color-surface: var(--surface);
+  --color-scrim: var(--scrim);
+  --color-leaf: var(--leaf);
+  --color-leaf-foreground: var(--leaf-foreground);
+  --shadow-soft: 0 8px 30px -12px color-mix(in oklab, var(--primary) 35%, transparent);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 1rem;
+  /* Off-white paper, deep teal ink, warm sand accents. */
+  --background: oklch(0.975 0.009 88);
+  --foreground: oklch(0.27 0.035 205);
+  --card: oklch(0.992 0.005 88);
+  --card-foreground: oklch(0.27 0.035 205);
+  --popover: oklch(0.992 0.005 88);
+  --popover-foreground: oklch(0.27 0.035 205);
+  --primary: oklch(0.4 0.062 197);
+  --primary-foreground: oklch(0.98 0.008 88);
+  --secondary: oklch(0.935 0.022 85);
+  --secondary-foreground: oklch(0.33 0.045 200);
+  --muted: oklch(0.945 0.014 88);
+  --muted-foreground: oklch(0.5 0.03 200);
+  --accent: oklch(0.915 0.035 82);
+  --accent-foreground: oklch(0.31 0.045 200);
+  --sand: oklch(0.86 0.055 80);
+  --sand-foreground: oklch(0.36 0.05 70);
+  --surface: oklch(0.985 0.007 88 / 88%);
+  --pattern: oklch(0.4 0.062 197 / 7%);
+  --scrim: transparent;
+  --leaf: oklch(0.5 0.07 135);
+  --leaf-foreground: oklch(0.97 0.03 95);
+  --gradient-primary: linear-gradient(135deg, oklch(0.36 0.065 205), oklch(0.5 0.075 185));
+  --gradient-sand: linear-gradient(135deg, oklch(0.9 0.05 85), oklch(0.84 0.07 70));
+  --gradient-progress: linear-gradient(90deg, oklch(0.4 0.062 197), oklch(0.72 0.09 80));
+  --wash:
+    radial-gradient(120% 60% at 0% 0%, oklch(0.9 0.06 85 / 55%), transparent 60%),
+    radial-gradient(90% 50% at 100% 100%, oklch(0.8 0.06 195 / 30%), transparent 65%);
+  --glow: oklch(0.45 0.07 195 / 35%);
+  --destructive: oklch(0.55 0.19 27);
+  --destructive-foreground: oklch(0.98 0.008 88);
+  --border: oklch(0.89 0.02 85);
+  --input: oklch(0.89 0.02 85);
+  --ring: oklch(0.55 0.07 197);
+  --chart-1: oklch(0.4 0.062 197);
+  --chart-2: oklch(0.86 0.055 80);
+  --chart-3: oklch(0.55 0.07 197);
+  --chart-4: oklch(0.7 0.06 80);
+  --chart-5: oklch(0.3 0.04 205);
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.2 0.028 205);
+  --foreground: oklch(0.94 0.02 88);
+  --card: oklch(0.245 0.032 203);
+  --card-foreground: oklch(0.94 0.02 88);
+  --popover: oklch(0.245 0.032 203);
+  --popover-foreground: oklch(0.94 0.02 88);
+  --primary: oklch(0.84 0.06 82);
+  --primary-foreground: oklch(0.22 0.03 205);
+  --secondary: oklch(0.29 0.036 202);
+  --secondary-foreground: oklch(0.94 0.02 88);
+  --muted: oklch(0.27 0.03 203);
+  --muted-foreground: oklch(0.74 0.03 190);
+  --accent: oklch(0.32 0.042 200);
+  --accent-foreground: oklch(0.94 0.02 88);
+  --sand: oklch(0.84 0.06 82);
+  --sand-foreground: oklch(0.86 0.055 82);
+  --surface: oklch(0.225 0.03 204 / 90%);
+  --pattern: oklch(0.84 0.06 82 / 5%);
+  --gradient-primary: linear-gradient(135deg, oklch(0.88 0.065 88), oklch(0.78 0.085 70));
+  --gradient-sand: linear-gradient(135deg, oklch(0.42 0.05 80 / 70%), oklch(0.36 0.05 195 / 70%));
+  --gradient-progress: linear-gradient(90deg, oklch(0.6 0.07 195), oklch(0.86 0.07 82));
+  --wash:
+    radial-gradient(120% 60% at 0% 0%, oklch(0.4 0.06 195 / 45%), transparent 60%),
+    radial-gradient(90% 50% at 100% 100%, oklch(0.5 0.07 80 / 18%), transparent 65%);
+  --glow: oklch(0.84 0.06 82 / 30%);
+  --destructive: oklch(0.7 0.17 22);
+  --destructive-foreground: oklch(0.2 0.028 205);
+  --border: oklch(0.94 0.02 88 / 12%);
+  --input: oklch(0.94 0.02 88 / 16%);
+  --ring: oklch(0.7 0.06 82);
+}
+
+
+/* Nature view: cream text and amber light over the painted dusk scene. */
+:root[data-view="nature"] {
+  color-scheme: dark;
+  --background: oklch(0.42 0.035 255);
+  --foreground: oklch(0.97 0.028 88);
+  --card: oklch(0.3 0.04 50 / 38%);
+  --card-foreground: oklch(0.97 0.028 88);
+  --popover: oklch(0.31 0.04 45);
+  --popover-foreground: oklch(0.97 0.028 88);
+  --primary: oklch(0.82 0.15 75);
+  --primary-foreground: oklch(0.27 0.06 45);
+  --secondary: oklch(0.97 0.028 88 / 14%);
+  --secondary-foreground: oklch(0.97 0.028 88);
+  --muted: oklch(0.97 0.028 88 / 12%);
+  --muted-foreground: oklch(0.93 0.035 85 / 88%);
+  --accent: oklch(0.97 0.028 88 / 16%);
+  --accent-foreground: oklch(0.97 0.028 88);
+  --sand: oklch(0.82 0.15 75);
+  --sand-foreground: oklch(0.97 0.028 88);
+  --surface: oklch(0.27 0.045 40 / 58%);
+  --pattern: transparent;
+  --scrim: oklch(0.25 0.04 40 / 42%);
+  --leaf: oklch(0.47 0.075 130);
+  --leaf-foreground: oklch(0.97 0.035 95);
+  --destructive: oklch(0.75 0.16 25);
+  --destructive-foreground: oklch(0.2 0.03 40);
+  --border: oklch(0.97 0.028 88 / 20%);
+  --input: oklch(0.97 0.028 88 / 28%);
+  --ring: oklch(0.82 0.15 75);
+  --gradient-primary: linear-gradient(135deg, oklch(0.88 0.14 88), oklch(0.76 0.17 60));
+  --gradient-sand: linear-gradient(135deg, oklch(0.97 0.028 88 / 22%), oklch(0.82 0.15 75 / 22%));
+  --gradient-progress: linear-gradient(90deg, oklch(0.76 0.17 60), oklch(0.92 0.12 92));
+  --wash: none;
+  --glow: oklch(0.82 0.15 75 / 55%);
+}
+
+/* Palm Tree: moonlit cream, midnight teal glass and warm amber light. */
+:root[data-view="palm"] {
+  color-scheme: dark;
+  --background: oklch(0.24 0.045 225);
+  --foreground: oklch(0.96 0.025 88);
+  --card: oklch(0.22 0.045 220 / 42%);
+  --card-foreground: oklch(0.96 0.025 88);
+  --popover: oklch(0.245 0.045 220 / 97%);
+  --popover-foreground: oklch(0.96 0.025 88);
+  --primary: oklch(0.87 0.105 86);
+  --primary-foreground: oklch(0.24 0.05 225);
+  --secondary: oklch(0.96 0.025 88 / 14%);
+  --secondary-foreground: oklch(0.96 0.025 88);
+  --muted: oklch(0.96 0.025 88 / 12%);
+  --muted-foreground: oklch(0.9 0.03 88 / 90%);
+  --accent: oklch(0.88 0.06 190 / 16%);
+  --accent-foreground: oklch(0.96 0.025 88);
+  --sand: oklch(0.85 0.1 86);
+  --sand-foreground: oklch(0.96 0.025 88);
+  --surface: oklch(0.18 0.05 225 / 74%);
+  --pattern: transparent;
+  --scrim: oklch(0.16 0.045 225 / 62%);
+  --leaf: oklch(0.47 0.075 150);
+  --leaf-foreground: oklch(0.96 0.025 88);
+  --destructive: oklch(0.75 0.16 25);
+  --destructive-foreground: oklch(0.2 0.03 40);
+  --border: oklch(0.96 0.025 88 / 20%);
+  --input: oklch(0.96 0.025 88 / 28%);
+  --ring: oklch(0.87 0.105 86);
+  --gradient-primary: linear-gradient(135deg, oklch(0.94 0.075 96), oklch(0.8 0.13 72));
+  --gradient-sand: linear-gradient(135deg, oklch(0.96 0.025 88 / 16%), oklch(0.82 0.11 80 / 18%));
+  --gradient-progress: linear-gradient(90deg, oklch(0.72 0.09 205), oklch(0.9 0.11 86));
+  --wash: none;
+  --glow: oklch(0.87 0.105 86 / 58%);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Eight-point star lattice, tinted by the theme and kept very quiet. */
+@utility bg-lattice {
+  background-color: var(--pattern);
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96' fill='none' stroke='black' stroke-width='1.4'%3E%3Cpath d='M48 12 58.5 37.5 84 48 58.5 58.5 48 84 37.5 58.5 12 48 37.5 37.5Z'/%3E%3Crect x='22.5' y='22.5' width='51' height='51'/%3E%3Cpath d='M0 0 22.5 22.5M96 0 73.5 22.5M0 96 22.5 73.5M96 96 73.5 73.5M48 0V12M48 84V96M0 48H12M84 48H96'/%3E%3C/svg%3E");
+  mask-size: 96px 96px;
+}
+
+/* Arabic dua text: large, centred, roomy. */
+@utility text-arabic {
+  font-family: var(--font-arabic);
+  direction: rtl;
+  text-align: center;
+  font-size: calc(clamp(1.85rem, 7.4vw, 2.6rem) * var(--arabic-scale, 1));
+  /* 37% tighter than the original 2.05, as the user asked. */
+  line-height: 1.29;
+  word-spacing: 0.06em;
+  text-wrap: balance;
+  font-feature-settings: "kern", "liga", "calt";
+}
+
+@utility text-urdu {
+  font-family: var(--font-urdu);
+  direction: rtl;
+  text-align: right;
+  font-size: calc(1.25rem * var(--translation-scale, 1));
+  line-height: 2.3;
+}
+
+@utility text-translation {
+  font-size: calc(1rem * var(--translation-scale, 1));
+  line-height: 1.65;
+}
+
+@utility bg-gradient-primary {
+  background-image: var(--gradient-primary);
+}
+
+@utility bg-gradient-sand {
+  background-image: var(--gradient-sand);
+}
+
+@utility bg-gradient-progress {
+  background-image: var(--gradient-progress);
+}
+
+@utility bg-wash {
+  background-image: var(--wash);
+}
+
+@utility shadow-glow {
+  box-shadow: 0 0 18px 0 var(--glow);
+}
+
+/* Lens-shaped leaf with a faint midrib, for the Nature view's dua chips. */
+@utility leaf {
+  border-radius: 90% 8% 90% 8% / 100% 14% 100% 14%;
+  background-image:
+    linear-gradient(172deg, transparent 49.4%, oklch(1 0 0 / 14%) 49.7%, oklch(1 0 0 / 14%) 50.3%, transparent 50.6%),
+    linear-gradient(135deg, oklch(0.56 0.08 128), oklch(0.4 0.07 140));
+  box-shadow: 0 10px 22px -10px oklch(0.2 0.05 40 / 70%), inset 0 1px 0 oklch(1 0 0 / 18%);
+}
+
+@utility leaf-flip {
+  border-radius: 8% 90% 8% 90% / 14% 100% 14% 100%;
+  background-image:
+    linear-gradient(8deg, transparent 49.4%, oklch(1 0 0 / 14%) 49.7%, oklch(1 0 0 / 14%) 50.3%, transparent 50.6%),
+    linear-gradient(225deg, oklch(0.56 0.08 128), oklch(0.4 0.07 140));
+}
+
+@utility text-scene {
+  [data-view="nature"] &, [data-view="palm"] & {
+    text-shadow: 0 1px 14px oklch(0.2 0.04 40 / 45%);
+  }
+}
+
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@utility pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+@utility scroll-calm {
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+@keyframes eq {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+
+@utility animate-eq {
+  transform-origin: bottom;
+  animation: eq 0.9s ease-in-out infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* ---------- Motion: short and gentle, off when the phone asks for less motion ---------- */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes halo {
+  0% { opacity: 0.7; transform: scale(1); }
+  70%, 100% { opacity: 0; transform: scale(1.38); }
+}
+
+@keyframes drift {
+  from { transform: translateX(-12%); }
+  to { transform: translateX(12%); }
+}
+
+@keyframes breathe {
+  0%, 100% { opacity: 0.55; transform: translate(-50%, -50%) scale(1); }
+  50% { opacity: 0.9; transform: translate(-50%, -50%) scale(1.12); }
+}
+
+
+@keyframes pop {
+  0% { transform: scale(0.85); }
+  60% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+@keyframes glide {
+  0%, 100% { transform: translate(-1px, 1px) rotate(0deg); }
+  50% { transform: translate(1.5px, -1.5px) rotate(-6deg); }
+}
+
+@keyframes turn {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.7); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+@keyframes scene {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes reward {
+  from { opacity: 0; transform: translateY(-12px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Plays each time a dua becomes the one on screen; --i staggers the pieces. */
+@utility rise {
+  [data-active="true"] & {
+    animation: rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(var(--i, 0) * 80ms);
+  }
+}
+
+@utility animate-rise {
+  animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+@utility animate-halo {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    border: 2px solid var(--glow);
+    pointer-events: none;
+    will-change: transform, opacity;
+    animation: halo 1.8s ease-out infinite;
+  }
+}
+
+@utility animate-drift {
+  will-change: transform;
+  animation: drift 70s ease-in-out infinite alternate;
+}
+
+@utility animate-breathe {
+  will-change: transform, opacity;
+  animation: breathe 7s ease-in-out infinite;
+}
+
+
+@utility animate-pop {
+  animation: pop 0.28s ease-out;
+}
+
+@utility animate-glide {
+  animation: glide 3.2s ease-in-out infinite;
+}
+
+/* SVG parts turn or pulse around their own centre. */
+@utility animate-turn {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: turn 14s linear infinite;
+}
+
+@utility animate-twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+
+/* ---------- Section buttons: one colour pair per section ---------- */
+[data-cat="travel"] { --cat-a: oklch(0.66 0.14 235); --cat-b: oklch(0.6 0.11 190); }
+[data-cat="morning"] { --cat-a: oklch(0.76 0.16 72); --cat-b: oklch(0.64 0.19 22); }
+[data-cat="evening"] { --cat-a: oklch(0.48 0.17 275); --cat-b: oklch(0.6 0.18 312); }
+[data-cat="umrah"] { --cat-a: oklch(0.52 0.12 160); --cat-b: oklch(0.74 0.14 86); }
+
+@utility cat-chip {
+  background-color: color-mix(in oklab, var(--cat-a) 14%, var(--card));
+  color: color-mix(in oklab, var(--cat-a) 82%, black);
+  transition: scale 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.3s ease;
+  .dark &,
+  [data-view="nature"] &,
+  [data-view="palm"] & {
+    background-color: color-mix(in oklab, var(--cat-a) 26%, var(--scrim));
+    color: color-mix(in oklab, var(--cat-a) 45%, white);
+  }
+  .dark & {
+    background-color: color-mix(in oklab, var(--cat-a) 24%, var(--card));
+  }
+}
+
+@utility cat-chip-on {
+  background-image: linear-gradient(135deg, var(--cat-a), var(--cat-b));
+  color: oklch(0.99 0.01 90);
+  scale: 1;
+  box-shadow: 0 6px 18px -6px var(--cat-a), 0 0 0 2px color-mix(in oklab, var(--cat-b) 45%, transparent);
+  .dark &,
+  [data-view="nature"] &,
+  [data-view="palm"] & {
+    color: oklch(0.99 0.01 90);
+  }
+}
+
+@utility cat-label {
+  color: color-mix(in oklab, var(--cat-a) 82%, black);
+  .dark &,
+  [data-view="nature"] &,
+  [data-view="palm"] & {
+    color: color-mix(in oklab, var(--cat-a) 40%, white);
+  }
+}
+
+@utility bg-whatsapp {
+  background-color: oklch(0.7 0.19 150);
+  color: oklch(0.99 0.01 150);
+}
+
+@utility text-whatsapp {
+  color: oklch(0.58 0.17 150);
+  .dark &,
+  [data-view="nature"] &,
+  [data-view="palm"] & {
+    color: oklch(0.82 0.18 150);
+  }
+}
+
+@utility animate-scene {
+  animation: scene 1.1s ease-out both;
+}
+
+@utility animate-reward {
+  animation: reward 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@utility press {
+  transition: transform 0.15s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  &:active {
+    transform: scale(0.94);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+  }
+}
