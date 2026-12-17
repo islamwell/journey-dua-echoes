@@ -67,8 +67,12 @@ describe("PlayerBar", () => {
     expect(minimizeButton).toHaveAttribute("aria-expanded", "true");
     expect(minimizeButton).not.toHaveClass("press");
 
-    expect(screen.getByTestId("player-title")).toBeInTheDocument();
-    expect(screen.getByTestId("player-opening")).toBeInTheDocument();
+    const heading = screen.getByTestId("player-heading");
+    const title = screen.getByTestId("player-title");
+    const opening = screen.getByTestId("player-opening");
+    expect(heading).toHaveClass("flex");
+    expect(heading).toContainElement(title);
+    expect(heading).toContainElement(opening);
     expect(screen.getByTestId("player-time")).toHaveTextContent("0:12");
     expect(screen.getByRole("slider", { name: "Position" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Repeat this dua" })).toBeInTheDocument();

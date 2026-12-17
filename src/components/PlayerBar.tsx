@@ -113,17 +113,17 @@ export function PlayerBar({
       data-minimized="false"
       className="px-4 pt-3 pb-2 short:pt-2 short:pb-1"
     >
-      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
-        <div className="min-w-0">
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2">
+        <div data-testid="player-heading" className="flex min-w-0 items-center gap-2">
           <p
             key={p.current.id}
             lang={lang}
-            className="animate-rise truncate text-sm font-semibold text-foreground ur:font-urdu ur:text-base ur:leading-loose"
+            className="animate-rise max-w-[55%] shrink-0 truncate text-sm font-semibold text-foreground ur:font-urdu ur:text-base ur:leading-normal"
             data-testid="player-title"
           >
             {p.current.title[lang]}
           </p>
-          <p className="truncate text-xs text-muted-foreground ur:font-urdu ur:text-sm ur:leading-loose">
+          <p className="min-w-0 flex-1 truncate text-xs text-muted-foreground ur:font-urdu ur:text-sm ur:leading-normal">
             {p.hasError ? (
               t.playError
             ) : (
@@ -138,19 +138,19 @@ export function PlayerBar({
             )}
           </p>
         </div>
-        <div className="flex shrink-0 flex-col items-end gap-0.5">
+        <div className="flex shrink-0 items-center gap-1">
+          <p dir="ltr" className="text-xs tabular-nums text-muted-foreground">
+            <span data-testid="player-time">{formatTime(time)}</span> / {formatTime(duration)}
+          </p>
           <button
             type="button"
             onClick={() => setMinimized(true)}
             aria-label={t.minimizePlayer}
             aria-expanded={true}
-            className="-me-1.5 -mt-1.5 grid size-9 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-accent active:bg-accent/80 focus-visible:outline-2 focus-visible:outline-ring"
+            className="-me-1.5 grid size-9 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-accent active:bg-accent/80 focus-visible:outline-2 focus-visible:outline-ring"
           >
             <ChevronDown className="size-5" />
           </button>
-          <p dir="ltr" className="text-xs tabular-nums text-muted-foreground">
-            <span data-testid="player-time">{formatTime(time)}</span> / {formatTime(duration)}
-          </p>
         </div>
       </div>
 
@@ -159,7 +159,7 @@ export function PlayerBar({
         <Slider
           aria-label={t.position}
           dir="ltr"
-          className="mt-3 h-5 short:mt-1"
+          className="mt-2 h-5 short:mt-1"
           min={0}
           max={max}
           step={0.1}

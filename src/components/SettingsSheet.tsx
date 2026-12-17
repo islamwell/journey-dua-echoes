@@ -275,7 +275,7 @@ export function SettingsSheet() {
               dir="ltr"
               className="mt-3 text-center text-[11px] leading-tight text-muted-foreground/70"
             >
-              v1.0.8 (updated 2026-12-17 23:51)
+              v1.0.9 (updated 2026-12-18 00:08)
             </footer>
           </div>
         </div>
