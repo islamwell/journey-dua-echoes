@@ -42,6 +42,7 @@
   font-weight: 400;
   font-style: normal;
   font-display: block;
+  unicode-range: U+0000-060B, U+060D-061A, U+061C-061E, U+0620-10FFFF;
 }
 
 @font-face {
@@ -50,6 +51,7 @@
   font-weight: 400;
   font-style: normal;
   font-display: block;
+  unicode-range: U+0000-060B, U+060D-061A, U+061C-061E, U+0620-10FFFF;
 }
 
 @font-face {
@@ -141,6 +143,7 @@
   --leaf-foreground: oklch(0.97 0.03 95);
   --gradient-primary: linear-gradient(135deg, oklch(0.36 0.065 205), oklch(0.5 0.075 185));
   --gradient-sand: linear-gradient(135deg, oklch(0.9 0.05 85), oklch(0.84 0.07 70));
+  --gradient-install: linear-gradient(135deg, oklch(0.68 0.21 148), oklch(0.56 0.19 158));
   --gradient-progress: linear-gradient(90deg, oklch(0.4 0.062 197), oklch(0.72 0.09 80));
   --wash:
     radial-gradient(120% 60% at 0% 0%, oklch(0.9 0.06 85 / 55%), transparent 60%),
@@ -346,6 +349,10 @@
 
 @utility bg-gradient-sand {
   background-image: var(--gradient-sand);
+}
+
+@utility bg-gradient-install {
+  background-image: var(--gradient-install);
 }
 
 @utility bg-gradient-progress {

@@ -77,6 +77,15 @@ describe("SettingsSheet", () => {
     fireEvent.click(screen.getByRole("radio", { name: "Uthmani (King Fahd)" }));
     expect(document.documentElement.dataset["arabicFont"]).toBe("uthmani");
 
-    expect(screen.getByRole("button", { name: "Install app" })).toBeInTheDocument();
+    const header = screen.getByTestId("settings-header");
+    const title = screen.getByRole("heading", { name: "Settings" });
+    const installButton = screen.getByRole("button", { name: "Install app" });
+
+    expect(header).toHaveClass("flex");
+    expect(header).toContainElement(title);
+    expect(header).toContainElement(installButton);
+    expect(installButton).toHaveClass("bg-gradient-install");
+    expect(installButton).not.toHaveClass("w-full");
+    expect(screen.queryByRole("heading", { name: "Install app" })).not.toBeInTheDocument();
   });
 });

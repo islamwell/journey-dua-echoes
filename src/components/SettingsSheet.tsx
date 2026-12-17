@@ -99,9 +99,31 @@ export function SettingsSheet() {
         dir={dir}
         className="scroll-calm mx-auto max-h-[88dvh] max-w-xl rounded-t-3xl border-border bg-popover px-5 pt-5 pb-8 text-popover-foreground"
       >
-        <SheetTitle className="text-xl font-semibold ur:font-urdu ur:text-2xl ur:leading-loose">
-          {t.settings}
-        </SheetTitle>
+        <div data-testid="settings-header" className="flex items-center gap-3 pe-12">
+          <SheetTitle className="text-xl font-semibold ur:font-urdu ur:text-2xl ur:leading-loose">
+            {t.settings}
+          </SheetTitle>
+          {isInstalled ? (
+            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-leaf/15 px-3 py-1.5 text-xs font-semibold text-leaf ur:font-urdu ur:text-sm">
+              <Check className="size-3.5 shrink-0" />
+              <span>{t.appInstalled}</span>
+            </span>
+          ) : (
+            <button
+              type="button"
+              onClick={() => void handleInstall()}
+              className="press bg-gradient-install inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold text-white shadow-soft ur:font-urdu ur:text-sm"
+            >
+              <Download className="size-3.5 shrink-0" />
+              <span>{t.installApp}</span>
+            </button>
+          )}
+        </div>
+        {showInstallHint && !isInstalled && (
+          <p className="mt-2 text-xs leading-relaxed text-muted-foreground ur:font-urdu ur:text-sm ur:leading-loose">
+            {isIos ? t.installIosHint : t.installBrowserHint}
+          </p>
+        )}
         <SheetDescription className="sr-only">{t.settings}</SheetDescription>
 
         <div className="mt-2">
@@ -238,31 +260,6 @@ export function SettingsSheet() {
             </Section>
           )}
 
-          <Section title={t.installApp}>
-            {isInstalled ? (
-              <div className="flex min-h-11 items-center gap-2 text-sm font-medium text-primary ur:font-urdu ur:text-base">
-                <Check className="size-4 shrink-0" />
-                <span>{t.appInstalled}</span>
-              </div>
-            ) : (
-              <div>
-                <button
-                  type="button"
-                  onClick={() => void handleInstall()}
-                  className="press bg-gradient-primary inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full px-4 text-sm font-semibold text-primary-foreground shadow-soft ur:font-urdu ur:text-base"
-                >
-                  <Download className="size-4 shrink-0" />
-                  <span>{t.installApp}</span>
-                </button>
-                {showInstallHint && (
-                  <p className="mt-2 text-xs leading-relaxed text-muted-foreground ur:font-urdu ur:text-sm ur:leading-loose">
-                    {isIos ? t.installIosHint : t.installBrowserHint}
-                  </p>
-                )}
-              </div>
-            )}
-          </Section>
-
           <div className="border-t border-border pt-4 text-center">
             <button
               type="button"
@@ -275,7 +272,7 @@ export function SettingsSheet() {
               dir="ltr"
               className="mt-3 text-center text-[11px] leading-tight text-muted-foreground/70"
             >
-              v1.0.9 (updated 2026-12-18 00:08)
+              v1.0.10 (updated 2026-12-18 00:13)
             </footer>
           </div>
         </div>
