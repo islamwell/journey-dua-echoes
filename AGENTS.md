@@ -43,3 +43,4 @@ use the editor.
 - App labels live in `src/i18n/strings.ts`; dua text stays in `src/data/`. Why: adding a dua must not touch UI strings.
 
 - Settings context and its consumer hook live in `src/settings/context.ts`, separate from the provider and pre-paint script. Why: live updates must not recreate the context used by mounted consumers.
+- Always push verified changes to both GitHub (`git push`) and Cloudflare (`npm run build && npx nitro deploy --prebuilt`). Why: keep the repository and live Cloudflare Workers deployment in sync.
