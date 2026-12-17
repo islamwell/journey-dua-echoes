@@ -54,7 +54,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         className="relative z-10 shrink-0 border-t border-border bg-surface backdrop-blur-xl nature:rounded-t-3xl palm:rounded-t-3xl"
       >
         <PlayerBar minimized={playerMinimized} onMinimizedChange={setPlayerMinimized} />
-        <nav aria-label="Main" className="relative flex border-t border-border/60">
+        <nav aria-label="Main" className="pb-safe relative flex border-t border-border/60">
           <span
             aria-hidden
             className="absolute top-0 h-0.5 w-1/2 px-10 transition-[inset-inline-start] duration-300 ease-out"
@@ -78,9 +78,6 @@ export function AppShell({ children }: { children: ReactNode }) {
             {t.listen}
           </Link>
         </nav>
-        <footer className="pb-safe px-4 pb-1 text-center text-[10px] leading-tight text-muted-foreground/70">
-          v1.0.5 (updated 2026-12-17 21:44)
-        </footer>
       </div>
     </div>
   );

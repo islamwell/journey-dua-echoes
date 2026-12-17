@@ -217,6 +217,12 @@ export function SettingsSheet() {
             >
               {t.reset}
             </button>
+            <footer
+              dir="ltr"
+              className="mt-3 text-center text-[11px] leading-tight text-muted-foreground/70"
+            >
+              v1.0.6 (updated 2026-12-17 22:46)
+            </footer>
           </div>
         </div>
       </SheetContent>
