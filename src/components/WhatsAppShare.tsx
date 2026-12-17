@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+
 import type { Dua } from "@/data/duas";
 import { useStrings } from "@/i18n/strings";
 import { publicOrigin, shareText, whatsappUrl } from "@/lib/share";
@@ -25,6 +27,12 @@ export function WhatsAppShare({
 }) {
   const { settings } = useSettings();
   const { t, lang } = useStrings();
+  const [origin, setOrigin] = useState<string | undefined>(undefined);
+
+  useEffect(() => {
+    setOrigin(publicOrigin(window.location));
+  }, []);
+
   const message = (appUrl?: string) =>
     whatsappUrl(
       shareText(dua, {
@@ -36,7 +44,7 @@ export function WhatsAppShare({
 
   return (
     <a
-      href={message()}
+      href={message(origin)}
       target="_blank"
       rel="noreferrer"
       data-testid="share-whatsapp"

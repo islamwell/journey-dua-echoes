@@ -67,7 +67,15 @@ describe("saved settings", () => {
 describe("Urdu app labels", () => {
   it("are never romanised", () => {
     const { ur } = STRINGS;
-    const samples = [ur.read, ur.listen, ur.settings, ur.playAll, ur.continuous, ur.reset, ur.duaOf(1, 4)];
+    const samples = [
+      ur.read,
+      ur.listen,
+      ur.settings,
+      ur.playAll,
+      ur.continuous,
+      ur.reset,
+      ur.duaOf(1, 4),
+    ];
     for (const s of samples) expect(s).not.toMatch(/[A-Za-z]/);
   });
 });

@@ -2,7 +2,13 @@ import { Leaf, Moon, Settings as SettingsIcon, Sun, TreePalm } from "lucide-reac
 import type { ReactNode } from "react";
 
 import { PalmCollection } from "@/components/PalmCollection";
-import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
 import { LANG_NAMES, useStrings } from "@/i18n/strings";
@@ -10,7 +16,8 @@ import { cn } from "@/lib/utils";
 import { LANGS, translationChoice, SCALE_MAX, SCALE_MIN, SCALE_STEP } from "@/settings/core";
 import { useSettings } from "@/settings/settings";
 
-const label = "text-xs font-semibold tracking-[0.14em] text-primary uppercase ur:font-urdu ur:text-base ur:leading-loose ur:tracking-normal";
+const label =
+  "text-xs font-semibold tracking-[0.14em] text-primary uppercase ur:font-urdu ur:text-base ur:leading-loose ur:tracking-normal";
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -60,7 +67,6 @@ export function SettingsSheet() {
   const { settings, update, reset } = useSettings();
   const { t, dir } = useStrings();
 
-
   return (
     <Sheet>
       <SheetTrigger asChild>
@@ -89,13 +95,27 @@ export function SettingsSheet() {
               name={t.appLanguage}
               value={settings.uiLang}
               onChange={(uiLang) => update({ uiLang })}
-              options={LANGS.map((l) => ({ value: l, label: LANG_NAMES[l], script: l === "ur" ? ("urdu" as const) : ("latin" as const) }))}
+              options={LANGS.map((l) => ({
+                value: l,
+                label: LANG_NAMES[l],
+                script: l === "ur" ? ("urdu" as const) : ("latin" as const),
+              }))}
             />
             <div className="mt-3 flex min-h-11 items-center justify-between gap-3">
-              <label htmlFor="show-translation" className="text-sm font-medium ur:font-urdu ur:text-base">{t.translationsShown}</label>
+              <label
+                htmlFor="show-translation"
+                className="text-sm font-medium ur:font-urdu ur:text-base"
+              >
+                {t.translationsShown}
+              </label>
               <span dir="ltr" className="flex">
-                <Switch id="show-translation" checked={settings.translations.length > 0}
-                  onCheckedChange={(on) => update({ translations: translationChoice(settings.uiLang, on) })} />
+                <Switch
+                  id="show-translation"
+                  checked={settings.translations.length > 0}
+                  onCheckedChange={(on) =>
+                    update({ translations: translationChoice(settings.uiLang, on) })
+                  }
+                />
               </span>
             </div>
           </Section>
@@ -104,9 +124,11 @@ export function SettingsSheet() {
             <Segmented
               name={t.view}
               value={settings.view === "normal" ? settings.theme : settings.view}
-              onChange={(choice) => choice === "light" || choice === "dark"
-                ? update({ view: "normal", theme: choice })
-                : update({ view: choice })}
+              onChange={(choice) =>
+                choice === "light" || choice === "dark"
+                  ? update({ view: "normal", theme: choice })
+                  : update({ view: choice })
+              }
               options={[
                 { value: "light", label: t.light, icon: <Sun className="size-4 shrink-0" /> },
                 { value: "dark", label: t.dark, icon: <Moon className="size-4 shrink-0" /> },
@@ -122,7 +144,9 @@ export function SettingsSheet() {
 
           <Section title={t.arabicSize}>
             <div dir="ltr" className="flex items-center gap-3">
-              <span lang="ar" className="font-arabic text-lg text-muted-foreground">ع</span>
+              <span lang="ar" className="font-arabic text-lg text-muted-foreground">
+                ع
+              </span>
               <Slider
                 aria-label={t.arabicSize}
                 min={SCALE_MIN}
@@ -131,9 +155,15 @@ export function SettingsSheet() {
                 value={[settings.arabicScale]}
                 onValueChange={(v) => update({ arabicScale: v[0] ?? 1 })}
               />
-              <span lang="ar" className="font-arabic text-3xl text-muted-foreground">ع</span>
+              <span lang="ar" className="font-arabic text-3xl text-muted-foreground">
+                ع
+              </span>
             </div>
-            <p lang="ar" className="text-arabic mt-2 overflow-hidden text-foreground" data-testid="arabic-preview">
+            <p
+              lang="ar"
+              className="text-arabic mt-2 overflow-hidden text-foreground"
+              data-testid="arabic-preview"
+            >
               اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا
             </p>
           </Section>
@@ -163,7 +193,10 @@ export function SettingsSheet() {
 
           <Section title={t.continuous}>
             <div className="flex items-center justify-between gap-4">
-              <label htmlFor="continuous" className="text-sm text-muted-foreground ur:font-urdu ur:text-base ur:leading-loose">
+              <label
+                htmlFor="continuous"
+                className="text-sm text-muted-foreground ur:font-urdu ur:text-base ur:leading-loose"
+              >
                 {t.continuousHint}
               </label>
               <span dir="ltr" className="flex">

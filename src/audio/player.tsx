@@ -128,13 +128,16 @@ export function AudioPlayerProvider({ children }: { children: ReactNode }) {
     [load, start],
   );
 
-  const playAll = useCallback((category?: Category) => {
-    const first = duasIn(category ?? getDua(live.current.currentId).category)[0];
-    if (!first) return;
-    load(first.id);
-    setContinuous(true);
-    start();
-  }, [load, start]);
+  const playAll = useCallback(
+    (category?: Category) => {
+      const first = duasIn(category ?? getDua(live.current.currentId).category)[0];
+      if (!first) return;
+      load(first.id);
+      setContinuous(true);
+      start();
+    },
+    [load, start],
+  );
 
   const pause = useCallback(() => audioRef.current?.pause(), []);
 

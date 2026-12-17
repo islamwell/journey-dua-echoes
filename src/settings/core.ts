@@ -50,9 +50,11 @@ export function parseSettings(raw: unknown, fallback: Settings = DEFAULTS): Sett
   const continuous = r["continuous"];
   const uiLang = r["uiLang"];
   return {
-    translations: (Array.isArray(translations)
-      ? translations.some((l) => TRANSLATION_LANGS.includes(l as TranslationLang))
-      : fallback.translations.length > 0)
+    translations: (
+      Array.isArray(translations)
+        ? translations.some((l) => TRANSLATION_LANGS.includes(l as TranslationLang))
+        : fallback.translations.length > 0
+    )
       ? [isLang(uiLang) ? uiLang : fallback.uiLang]
       : [],
     uiLang: isLang(uiLang) ? uiLang : fallback.uiLang,

@@ -11,7 +11,15 @@ import { useSettings } from "@/settings/settings";
 
 const step = (i: number) => ({ "--i": i }) as CSSProperties;
 
-function Translation({ lang, text, order }: { lang: TranslationLang; text: string; order: number }) {
+function Translation({
+  lang,
+  text,
+  order,
+}: {
+  lang: TranslationLang;
+  text: string;
+  order: number;
+}) {
   const urdu = lang === "ur";
   const { settings, update } = useSettings();
   const { t } = useStrings();
@@ -69,7 +77,10 @@ export function DuaSlide({
         <p className="text-xs font-medium tracking-[0.18em] text-muted-foreground uppercase short:hidden ur:font-urdu ur:text-lg ur:leading-loose ur:tracking-normal">
           {t.duaOf(number, total)}
         </p>
-        <h1 className="mt-2 text-2xl font-semibold tracking-tight text-foreground short:mt-0 short:text-xl ur:font-urdu ur:text-3xl ur:leading-[2] ur:tracking-normal short:ur:text-2xl">
+        <h1
+          lang={lang}
+          className="mt-2 text-2xl font-semibold tracking-tight text-foreground short:mt-0 short:text-xl ur:font-urdu ur:text-3xl ur:leading-[2] ur:tracking-normal short:ur:text-2xl"
+        >
           {dua.title[lang]}
         </h1>
         {showUrduTitle && (
@@ -77,7 +88,10 @@ export function DuaSlide({
             {dua.title.ur}
           </p>
         )}
-        <p className="mt-1 text-sm text-muted-foreground ur:font-urdu ur:text-base ur:leading-loose">
+        <p
+          lang={lang}
+          className="mt-1 text-sm text-muted-foreground ur:font-urdu ur:text-base ur:leading-loose"
+        >
           {dua.occasion[lang]}
         </p>
       </header>
@@ -93,7 +107,10 @@ export function DuaSlide({
         </div>
         <div className="mt-6 flex flex-col items-center gap-4">
           <div className="flex flex-wrap items-center justify-center gap-2">
-            <span className="bg-gradient-sand rounded-full px-3 py-1 text-center text-xs font-medium text-sand-foreground [text-shadow:none] ur:font-urdu ur:text-sm ur:leading-loose">
+            <span
+              lang={lang}
+              className="bg-gradient-sand rounded-full px-3 py-1 text-center text-xs font-medium text-sand-foreground [text-shadow:none] ur:font-urdu ur:text-sm ur:leading-loose"
+            >
               {dua.source[lang]}
             </span>
             {dua.times !== undefined && dua.times > 1 && (
@@ -106,24 +123,32 @@ export function DuaSlide({
             )}
           </div>
           <div dir="ltr" className="flex items-center justify-center gap-3">
-          <button
-            type="button"
-            onClick={() => player.toggle(dua.id)}
-            aria-label={playingThis ? t.pause : t.listen}
-            className={cn(
-              "press bg-gradient-primary inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold text-primary-foreground shadow-soft [text-shadow:none] ur:font-urdu ur:text-base",
-              "nature:shadow-glow nature:size-16 nature:px-0 palm:shadow-glow palm:size-16 palm:px-0",
-              playingThis && "animate-halo",
-            )}
-          >
-            {playingThis ? (
-              <Pause key="pause" className="animate-pop size-4 fill-current nature:size-6 palm:size-6" />
-            ) : (
-              <Play key="play" className="animate-pop size-4 fill-current nature:size-6 palm:size-6 nature:translate-x-0.5 palm:translate-x-0.5" />
-            )}
-            <span className="nature:sr-only palm:sr-only">{playingThis ? t.pause : t.listen}</span>
-          </button>
-          <WhatsAppShare dua={dua} />
+            <button
+              type="button"
+              onClick={() => player.toggle(dua.id)}
+              aria-label={playingThis ? t.pause : t.listen}
+              className={cn(
+                "press bg-gradient-primary inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold text-primary-foreground shadow-soft [text-shadow:none] ur:font-urdu ur:text-base",
+                "nature:shadow-glow nature:size-16 nature:px-0 palm:shadow-glow palm:size-16 palm:px-0",
+                playingThis && "animate-halo",
+              )}
+            >
+              {playingThis ? (
+                <Pause
+                  key="pause"
+                  className="animate-pop size-4 fill-current nature:size-6 palm:size-6"
+                />
+              ) : (
+                <Play
+                  key="play"
+                  className="animate-pop size-4 fill-current nature:size-6 palm:size-6 nature:translate-x-0.5 palm:translate-x-0.5"
+                />
+              )}
+              <span className="nature:sr-only palm:sr-only">
+                {playingThis ? t.pause : t.listen}
+              </span>
+            </button>
+            <WhatsAppShare dua={dua} />
           </div>
         </div>
       </div>

@@ -14,9 +14,7 @@ export const LIBRARY: Record<string, DuaContent> = {
       fr: "En franchissant la porte",
       ur: "جب گھر سے نکلیں",
     },
-    arabic: [
-      "بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَاَ حَوْلَ وَلَا قُوَّةَ إِلاَّ بِاللَّهِ",
-    ],
+    arabic: ["بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَاَ حَوْلَ وَلَا قُوَّةَ إِلاَّ بِاللَّهِ"],
     translations: {
       en: "In the name of Allah, I place my trust in Allah, and there is no might nor power except with Allah.",
       fr: "Au nom d'Allah, je place ma confiance en Allah, et il n'y a de force ni de puissance que par Allah.",
@@ -25,7 +23,11 @@ export const LIBRARY: Record<string, DuaContent> = {
     source: { en: "Abu Dawud · Tirmidhi", fr: "Abou Dawoud · Tirmidhi", ur: "ابو داؤد · ترمذی" },
   },
   "leaving-home-refuge": {
-    title: { en: "Protection on leaving home", fr: "Protection en sortant", ur: "گھر سے نکلتے وقت پناہ کی دعا" },
+    title: {
+      en: "Protection on leaving home",
+      fr: "Protection en sortant",
+      ur: "گھر سے نکلتے وقت پناہ کی دعا",
+    },
     occasion: {
       en: "Also said when leaving the house",
       fr: "À dire aussi en sortant de chez soi",
@@ -39,10 +41,18 @@ export const LIBRARY: Record<string, DuaContent> = {
       fr: "Ô Allah, je cherche refuge auprès de Toi contre le fait de m'égarer ou d'être égaré, de trébucher ou qu'on me fasse trébucher, d'être injuste ou de subir l'injustice, d'agir avec ignorance ou qu'on agisse ainsi envers moi.",
       ur: "اے اللہ! میں تیری پناہ مانگتا ہوں اس سے کہ میں گمراہ ہو جاؤں یا گمراہ کر دیا جاؤں، پھسل جاؤں یا پھسلا دیا جاؤں، ظلم کروں یا مجھ پر ظلم کیا جائے، جہالت کروں یا میرے ساتھ جہالت برتی جائے۔",
     },
-    source: { en: "Abu Dawud · Tirmidhi · an-Nasa'i · Ibn Majah", fr: "Abou Dawoud · Tirmidhi · an-Nasa'i · Ibn Majah", ur: "ابو داؤد · ترمذی · نسائی · ابن ماجہ" },
+    source: {
+      en: "Abu Dawud · Tirmidhi · an-Nasa'i · Ibn Majah",
+      fr: "Abou Dawoud · Tirmidhi · an-Nasa'i · Ibn Majah",
+      ur: "ابو داؤد · ترمذی · نسائی · ابن ماجہ",
+    },
   },
   "boarding-full": {
-    title: { en: "Boarding: the full dua", fr: "En montant : la doua complète", ur: "سواری کی مکمل دعا" },
+    title: {
+      en: "Boarding: the full dua",
+      fr: "En montant : la doua complète",
+      ur: "سواری کی مکمل دعا",
+    },
     occasion: {
       en: "When you mount or take your seat",
       fr: "En montant ou en s'installant",
@@ -61,7 +71,11 @@ export const LIBRARY: Record<string, DuaContent> = {
     source: { en: "Abu Dawud · Tirmidhi", fr: "Abou Dawoud · Tirmidhi", ur: "ابو داؤد · ترمذی" },
   },
   "at-dawn": {
-    title: { en: "At dawn on a journey", fr: "À l'aube en voyage", ur: "سفر میں سحر کے وقت کی دعا" },
+    title: {
+      en: "At dawn on a journey",
+      fr: "À l'aube en voyage",
+      ur: "سفر میں سحر کے وقت کی دعا",
+    },
     occasion: {
       en: "At the end of the night while travelling",
       fr: "À la fin de la nuit, en voyage",
@@ -77,16 +91,14 @@ export const LIBRARY: Record<string, DuaContent> = {
     },
     source: { en: "Sahih Muslim", fr: "Sahih Muslim", ur: "صحیح مسلم" },
   },
-  "stopping": {
+  stopping: {
     title: { en: "Stopping on the way", fr: "Lors d'une halte", ur: "پڑاؤ کی دعا" },
     occasion: {
       en: "When you stop to rest somewhere",
       fr: "En s'arrêtant quelque part pour se reposer",
       ur: "جب سفر میں کسی جگہ ٹھہریں",
     },
-    arabic: [
-      "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",
-    ],
+    arabic: ["أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ"],
     translations: {
       en: "I take refuge in Allah's perfect words from the evil that He has created.",
       fr: "Je cherche refuge dans les paroles parfaites d'Allah contre le mal de ce qu'Il a créé.",
@@ -95,7 +107,11 @@ export const LIBRARY: Record<string, DuaContent> = {
     source: { en: "Sahih Muslim", fr: "Sahih Muslim", ur: "صحیح مسلم" },
   },
   "entering-town": {
-    title: { en: "Entering a town", fr: "En entrant dans une ville", ur: "بستی میں داخل ہونے کی دعا" },
+    title: {
+      en: "Entering a town",
+      fr: "En entrant dans une ville",
+      ur: "بستی میں داخل ہونے کی دعا",
+    },
     occasion: {
       en: "When the town you are heading for comes into view",
       fr: "Quand la ville apparaît au loin",
@@ -126,18 +142,24 @@ export const LIBRARY: Record<string, DuaContent> = {
       fr: "Nul ne mérite d'être adoré sauf Allah, Seul, sans associé. À Lui la royauté, à Lui la louange, et Il est capable de toute chose. Nous revenons, repentants, adorateurs, louant notre Seigneur. Allah a tenu Sa promesse, secouru Son serviteur et vaincu à Lui seul les coalisés.",
       ur: "اللہ کے سوا کوئی معبود نہیں، وہ اکیلا ہے، اس کا کوئی شریک نہیں، اسی کی بادشاہی ہے اور اسی کے لیے سب تعریف ہے، اور وہ ہر چیز پر قادر ہے۔ ہم لوٹنے والے ہیں، توبہ کرنے والے ہیں، عبادت کرنے والے ہیں، اور اپنے رب ہی کی حمد کرنے والے ہیں۔ اللہ نے اپنا وعدہ سچا کر دکھایا، اپنے بندے کی مدد کی، اور اکیلے ہی تمام لشکروں کو شکست دی۔",
     },
-    source: { en: "Sahih al-Bukhari · Sahih Muslim", fr: "Sahih al-Boukhari · Sahih Muslim", ur: "صحیح بخاری · صحیح مسلم" },
+    source: {
+      en: "Sahih al-Bukhari · Sahih Muslim",
+      fr: "Sahih al-Boukhari · Sahih Muslim",
+      ur: "صحیح بخاری · صحیح مسلم",
+    },
   },
   "farewell-provision": {
-    title: { en: "Farewell: a parting prayer", fr: "Adieu : une invocation", ur: "مسافر کے لیے دعا" },
+    title: {
+      en: "Farewell: a parting prayer",
+      fr: "Adieu : une invocation",
+      ur: "مسافر کے لیے دعا",
+    },
     occasion: {
       en: "Also said to someone who is leaving",
       fr: "À dire aussi à celui qui part",
       ur: "رخصت کرتے وقت یہ بھی کہیں",
     },
-    arabic: [
-      "زَوَّدَكَ اللَّهُ التَّقْوَى، وَغَفَرَ ذَنْبَكَ، وَيَسَّرَ لَكَ الخَيْرَ حَيْثُ ما كُنْتَ",
-    ],
+    arabic: ["زَوَّدَكَ اللَّهُ التَّقْوَى، وَغَفَرَ ذَنْبَكَ، وَيَسَّرَ لَكَ الخَيْرَ حَيْثُ ما كُنْتَ"],
     translations: {
       en: "May Allah give you piety as your provision, forgive your sin, and make good easy for you wherever you are.",
       fr: "Qu'Allah te donne la piété pour provision, qu'Il pardonne ton péché et qu'Il te facilite le bien où que tu sois.",
@@ -152,9 +174,7 @@ export const LIBRARY: Record<string, DuaContent> = {
       fr: "Dit par le voyageur à ceux qui restent",
       ur: "جب مسافر گھر والوں سے رخصت ہو",
     },
-    arabic: [
-      "أَسْتَوْدِعُكُمُ اللَّهَ الَّذِي لاَ تَضِيعُ وَدَائِعُهُ",
-    ],
+    arabic: ["أَسْتَوْدِعُكُمُ اللَّهَ الَّذِي لاَ تَضِيعُ وَدَائِعُهُ"],
     translations: {
       en: "I entrust you to Allah, whose trusts are never lost.",
       fr: "Je vous confie à Allah, Celui dont les dépôts ne se perdent jamais.",
@@ -173,10 +193,18 @@ export const LIBRARY: Record<string, DuaContent> = {
       fr: "Je cherche refuge auprès d'Allah contre Satan le maudit. Allah ! Nulle divinité à part Lui, le Vivant, Celui qui subsiste par Lui-même. Ni somnolence ni sommeil ne Le saisissent. À Lui appartient tout ce qui est dans les cieux et sur la terre. Qui peut intercéder auprès de Lui sans Sa permission ? Il connaît leur passé et leur futur, et de Sa science ils n'embrassent que ce qu'Il veut. Son Trône déborde les cieux et la terre, dont la garde ne Lui coûte aucune peine. Et Il est le Très Haut, le Très Grand.",
       ur: "میں شیطان مردود سے اللہ کی پناہ مانگتا ہوں۔ اللہ، اس کے سوا کوئی معبود نہیں، وہ ہمیشہ زندہ رہنے والا، سب کو قائم رکھنے والا ہے۔ اسے نہ اونگھ آتی ہے نہ نیند۔ جو کچھ آسمانوں میں ہے اور جو کچھ زمین میں ہے سب اسی کا ہے۔ کون ہے جو اس کی اجازت کے بغیر اس کے حضور سفارش کر سکے؟ وہ جانتا ہے جو کچھ لوگوں کے سامنے ہے اور جو کچھ ان کے پیچھے ہے، اور وہ اس کے علم میں سے کسی چیز کا احاطہ نہیں کر سکتے مگر جتنا وہ چاہے۔ اس کی کرسی آسمانوں اور زمین پر چھائی ہوئی ہے، اور ان دونوں کی حفاظت اسے تھکاتی نہیں، اور وہی بلند مرتبہ، عظمت والا ہے۔",
     },
-    source: { en: "Quran 2:255 · al-Hakim", fr: "Coran 2:255 · al-Hakim", ur: "قرآن ۲:۲۵۵ · مستدرک حاکم" },
+    source: {
+      en: "Quran 2:255 · al-Hakim",
+      fr: "Coran 2:255 · al-Hakim",
+      ur: "قرآن ۲:۲۵۵ · مستدرک حاکم",
+    },
   },
   "three-surahs": {
-    title: { en: "The three protecting surahs", fr: "Les trois sourates protectrices", ur: "تین قل" },
+    title: {
+      en: "The three protecting surahs",
+      fr: "Les trois sourates protectrices",
+      ur: "تین قل",
+    },
     arabic: [
       "بسم الله الرحمن الرحيم",
       "﴿قُلْ هُوَ اللَّهُ أَحَدٌ",
@@ -202,7 +230,11 @@ export const LIBRARY: Record<string, DuaContent> = {
       fr: "Au nom d'Allah, le Tout Miséricordieux, le Très Miséricordieux. Dis : Il est Allah, Unique. Allah, le Seul à être imploré. Il n'a jamais engendré et n'a pas été engendré. Et nul n'est égal à Lui. Au nom d'Allah, le Tout Miséricordieux, le Très Miséricordieux. Dis : Je cherche protection auprès du Seigneur de l'aube naissante, contre le mal de ce qu'Il a créé, contre le mal de l'obscurité quand elle s'étend, contre le mal de celles qui soufflent sur les nœuds, et contre le mal de l'envieux quand il envie. Au nom d'Allah, le Tout Miséricordieux, le Très Miséricordieux. Dis : Je cherche protection auprès du Seigneur des hommes, le Souverain des hommes, le Dieu des hommes, contre le mal du mauvais conseiller furtif, qui souffle le mal dans les poitrines des hommes, qu'il soit des djinns ou des hommes.",
       ur: "اللہ کے نام سے جو بڑا مہربان، نہایت رحم والا ہے۔ کہہ دیجیے: وہ اللہ ایک ہے۔ اللہ بے نیاز ہے۔ نہ اس کی کوئی اولاد ہے اور نہ وہ کسی کی اولاد ہے۔ اور کوئی اس کا ہمسر نہیں۔ اللہ کے نام سے جو بڑا مہربان، نہایت رحم والا ہے۔ کہہ دیجیے: میں صبح کے رب کی پناہ مانگتا ہوں، ہر اس چیز کے شر سے جو اس نے پیدا کی، اور اندھیری رات کے شر سے جب وہ چھا جائے، اور گرہوں میں پھونکنے والیوں کے شر سے، اور حسد کرنے والے کے شر سے جب وہ حسد کرے۔ اللہ کے نام سے جو بڑا مہربان، نہایت رحم والا ہے۔ کہہ دیجیے: میں لوگوں کے رب کی پناہ مانگتا ہوں، لوگوں کے بادشاہ کی، لوگوں کے معبود کی، وسوسہ ڈال کر پیچھے ہٹ جانے والے کے شر سے، جو لوگوں کے سینوں میں وسوسے ڈالتا ہے، خواہ وہ جنوں میں سے ہو یا انسانوں میں سے۔",
     },
-    source: { en: "Quran 112–114 · Abu Dawud · Tirmidhi", fr: "Coran 112–114 · Abou Dawoud · Tirmidhi", ur: "قرآن ۱۱۲–۱۱۴ · ابو داؤد · ترمذی" },
+    source: {
+      en: "Quran 112–114 · Abu Dawud · Tirmidhi",
+      fr: "Coran 112–114 · Abou Dawoud · Tirmidhi",
+      ur: "قرآن ۱۱۲–۱۱۴ · ابو داؤد · ترمذی",
+    },
     times: 3,
   },
   "morning-kingdom": {
@@ -236,10 +268,12 @@ export const LIBRARY: Record<string, DuaContent> = {
     source: { en: "Sahih Muslim", fr: "Sahih Muslim", ur: "صحیح مسلم" },
   },
   "morning-by-you": {
-    title: { en: "By You we enter the morning", fr: "Par Toi nous atteignons le matin", ur: "تیری ہی مدد سے صبح" },
-    arabic: [
-      "اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ",
-    ],
+    title: {
+      en: "By You we enter the morning",
+      fr: "Par Toi nous atteignons le matin",
+      ur: "تیری ہی مدد سے صبح",
+    },
+    arabic: ["اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ"],
     translations: {
       en: "O Allah, by You we enter the morning, and by You we enter the evening. By You we live and by You we die, and to You is the resurrection.",
       fr: "Ô Allah, c'est par Toi que nous atteignons le matin et par Toi que nous atteignons le soir, par Toi que nous vivons et par Toi que nous mourons, et c'est vers Toi que sera la résurrection.",
@@ -248,10 +282,12 @@ export const LIBRARY: Record<string, DuaContent> = {
     source: { en: "Tirmidhi", fr: "Tirmidhi", ur: "ترمذی" },
   },
   "evening-by-you": {
-    title: { en: "By You we enter the evening", fr: "Par Toi nous atteignons le soir", ur: "تیری ہی مدد سے شام" },
-    arabic: [
-      "اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ",
-    ],
+    title: {
+      en: "By You we enter the evening",
+      fr: "Par Toi nous atteignons le soir",
+      ur: "تیری ہی مدد سے شام",
+    },
+    arabic: ["اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ"],
     translations: {
       en: "O Allah, by You we enter the evening, and by You we enter the morning. By You we live and by You we die, and to You is our return.",
       fr: "Ô Allah, c'est par Toi que nous atteignons le soir et par Toi que nous atteignons le matin, par Toi que nous vivons et par Toi que nous mourons, et c'est vers Toi que sera le retour.",
@@ -260,7 +296,11 @@ export const LIBRARY: Record<string, DuaContent> = {
     source: { en: "Tirmidhi", fr: "Tirmidhi", ur: "ترمذی" },
   },
   "best-forgiveness": {
-    title: { en: "The best plea for forgiveness", fr: "La meilleure demande de pardon", ur: "سید الاستغفار" },
+    title: {
+      en: "The best plea for forgiveness",
+      fr: "La meilleure demande de pardon",
+      ur: "سید الاستغفار",
+    },
     arabic: [
       "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلاَّ أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لاَ يَغْفِرُ الذُّنوبَ إِلاَّ أَنْتَ",
     ],
@@ -298,10 +338,12 @@ export const LIBRARY: Record<string, DuaContent> = {
     times: 4,
   },
   "morning-gratitude": {
-    title: { en: "Thanks for every blessing", fr: "Gratitude pour chaque bienfait", ur: "شکر کی دعا" },
-    arabic: [
-      "اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لاَ شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ",
-    ],
+    title: {
+      en: "Thanks for every blessing",
+      fr: "Gratitude pour chaque bienfait",
+      ur: "شکر کی دعا",
+    },
+    arabic: ["اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لاَ شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ"],
     translations: {
       en: "O Allah, whatever blessing has come to me or to any of Your creation this morning is from You alone, without partner. To You belongs all praise, and to You belongs all thanks.",
       fr: "Ô Allah, tout bienfait qui m'est parvenu ce matin, à moi ou à l'une de Tes créatures, vient de Toi Seul, sans associé. À Toi la louange et à Toi la gratitude.",
@@ -310,10 +352,12 @@ export const LIBRARY: Record<string, DuaContent> = {
     source: { en: "Abu Dawud", fr: "Abou Dawoud", ur: "ابو داؤد" },
   },
   "evening-gratitude": {
-    title: { en: "Thanks for every blessing", fr: "Gratitude pour chaque bienfait", ur: "شکر کی دعا" },
-    arabic: [
-      "اللَّهُمَّ مَا أَمْسَى بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لاَ شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ",
-    ],
+    title: {
+      en: "Thanks for every blessing",
+      fr: "Gratitude pour chaque bienfait",
+      ur: "شکر کی دعا",
+    },
+    arabic: ["اللَّهُمَّ مَا أَمْسَى بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لاَ شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ"],
     translations: {
       en: "O Allah, whatever blessing has come to me or to any of Your creation this evening is from You alone, without partner. To You belongs all praise, and to You belongs all thanks.",
       fr: "Ô Allah, tout bienfait qui m'est parvenu ce soir, à moi ou à l'une de Tes créatures, vient de Toi Seul, sans associé. À Toi la louange et à Toi la gratitude.",
@@ -321,8 +365,12 @@ export const LIBRARY: Record<string, DuaContent> = {
     },
     source: { en: "Abu Dawud", fr: "Abou Dawoud", ur: "ابو داؤد" },
   },
-  "health": {
-    title: { en: "Health of body, hearing and sight", fr: "La santé du corps, de l'ouïe et de la vue", ur: "بدن کی عافیت کی دعا" },
+  health: {
+    title: {
+      en: "Health of body, hearing and sight",
+      fr: "La santé du corps, de l'ouïe et de la vue",
+      ur: "بدن کی عافیت کی دعا",
+    },
     arabic: [
       "اللَّهُمَّ عَافِنِي فِي بَدَنِي،",
       "اللَّهُمَّ عَافِنِي فِي سَمْعِي،",
@@ -339,19 +387,25 @@ export const LIBRARY: Record<string, DuaContent> = {
   },
   "allah-suffices": {
     title: { en: "Allah is enough for me", fr: "Allah me suffit", ur: "اللہ مجھے کافی ہے" },
-    arabic: [
-      "حَسْبِيَ اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ عَلَيهِ تَوَكَّلتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ",
-    ],
+    arabic: ["حَسْبِيَ اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ عَلَيهِ تَوَكَّلتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ"],
     translations: {
       en: "Allah is enough for me. None has the right to be worshipped except Him. In Him I place my trust, and He is the Lord of the mighty Throne.",
       fr: "Allah me suffit. Nul ne mérite d'être adoré sauf Lui. C'est en Lui que je place ma confiance, et Il est le Seigneur du Trône immense.",
       ur: "مجھے اللہ ہی کافی ہے، اس کے سوا کوئی معبود نہیں، اسی پر میں نے بھروسا کیا، اور وہی عرشِ عظیم کا رب ہے۔",
     },
-    source: { en: "Quran 9:129 · Abu Dawud", fr: "Coran 9:129 · Abou Dawoud", ur: "قرآن ۹:۱۲۹ · ابو داؤد" },
+    source: {
+      en: "Quran 9:129 · Abu Dawud",
+      fr: "Coran 9:129 · Abou Dawoud",
+      ur: "قرآن ۹:۱۲۹ · ابو داؤد",
+    },
     times: 7,
   },
   "pardon-and-protection": {
-    title: { en: "Pardon and protection", fr: "Le pardon et la protection", ur: "عفو و عافیت کی دعا" },
+    title: {
+      en: "Pardon and protection",
+      fr: "Le pardon et la protection",
+      ur: "عفو و عافیت کی دعا",
+    },
     arabic: [
       "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالآخِرَةِ،",
       "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ: فِي دِينِي وَدُنْيَايَ وَأَهْلِي، وَمَالِي،",
@@ -363,10 +417,18 @@ export const LIBRARY: Record<string, DuaContent> = {
       fr: "Ô Allah, je Te demande le pardon et le salut dans ce monde et dans l'au-delà. Ô Allah, je Te demande le pardon et le salut dans ma religion, ma vie d'ici-bas, ma famille et mes biens. Ô Allah, couvre mes défauts et apaise mes craintes. Ô Allah, protège-moi par-devant et par-derrière, à ma droite et à ma gauche, et au-dessus de moi, et je cherche refuge dans Ta grandeur contre le fait d'être englouti par-dessous.",
       ur: "اے اللہ! میں تجھ سے دنیا اور آخرت میں معافی اور عافیت مانگتا ہوں۔ اے اللہ! میں تجھ سے اپنے دین، اپنی دنیا، اپنے اہل و عیال اور اپنے مال میں معافی اور عافیت مانگتا ہوں۔ اے اللہ! میرے عیبوں پر پردہ ڈال دے اور میری گھبراہٹوں کو امن سے بدل دے۔ اے اللہ! میری حفاظت فرما میرے آگے سے، میرے پیچھے سے، میرے دائیں سے، میرے بائیں سے اور میرے اوپر سے، اور میں تیری عظمت کی پناہ مانگتا ہوں اس سے کہ نیچے سے اچانک ہلاک کر دیا جاؤں۔",
     },
-    source: { en: "Abu Dawud · Ibn Majah", fr: "Abou Dawoud · Ibn Majah", ur: "ابو داؤد · ابن ماجہ" },
+    source: {
+      en: "Abu Dawud · Ibn Majah",
+      fr: "Abou Dawoud · Ibn Majah",
+      ur: "ابو داؤد · ابن ماجہ",
+    },
   },
   "evil-of-the-self": {
-    title: { en: "Refuge from the evil of the self", fr: "Refuge contre le mal de l'âme", ur: "نفس کے شر سے پناہ" },
+    title: {
+      en: "Refuge from the evil of the self",
+      fr: "Refuge contre le mal de l'âme",
+      ur: "نفس کے شر سے پناہ",
+    },
     arabic: [
       "اللَّهُمَّ عَالِمَ الغَيْبِ وَالشَّهَادَةِ فَاطِرَ السَّمَوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ الشَّيْطانِ وَشَرَكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءاً، أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ",
     ],
@@ -378,10 +440,12 @@ export const LIBRARY: Record<string, DuaContent> = {
     source: { en: "Tirmidhi · Abu Dawud", fr: "Tirmidhi · Abou Dawoud", ur: "ترمذی · ابو داؤد" },
   },
   "nothing-harms": {
-    title: { en: "In the name of Allah, nothing harms", fr: "Au nom d'Allah, rien ne nuit", ur: "ہر نقصان سے حفاظت کی دعا" },
-    arabic: [
-      "بِسْمِ اللَّهِ الَّذِي لاَ يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلاَ فِي السّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",
-    ],
+    title: {
+      en: "In the name of Allah, nothing harms",
+      fr: "Au nom d'Allah, rien ne nuit",
+      ur: "ہر نقصان سے حفاظت کی دعا",
+    },
+    arabic: ["بِسْمِ اللَّهِ الَّذِي لاَ يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلاَ فِي السّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ"],
     translations: {
       en: "In the name of Allah, with whose name nothing on earth or in the heavens can cause harm, and He is the All-Hearing, the All-Knowing.",
       fr: "Au nom d'Allah, avec le nom de qui rien ne peut nuire, ni sur terre ni dans le ciel, et Il est l'Audient, l'Omniscient.",
@@ -391,23 +455,31 @@ export const LIBRARY: Record<string, DuaContent> = {
     times: 3,
   },
   "pleased-with-allah": {
-    title: { en: "Pleased with Allah as Lord", fr: "Satisfait d'Allah comme Seigneur", ur: "اللہ کے رب ہونے پر رضا" },
-    arabic: [
-      "رَضِيتُ بِاللَّهِ رَبَّاً، وَبِالْإِسْلاَمِ دِيناً، وَبِمُحَمَّدٍ صلى الله عليه وسلم نَبِيّاً",
-    ],
+    title: {
+      en: "Pleased with Allah as Lord",
+      fr: "Satisfait d'Allah comme Seigneur",
+      ur: "اللہ کے رب ہونے پر رضا",
+    },
+    arabic: ["رَضِيتُ بِاللَّهِ رَبَّاً، وَبِالْإِسْلاَمِ دِيناً، وَبِمُحَمَّدٍ صلى الله عليه وسلم نَبِيّاً"],
     translations: {
       en: "I am pleased with Allah as Lord, with Islam as religion, and with Muhammad as Prophet.",
       fr: "Je suis satisfait d'Allah comme Seigneur, de l'islam comme religion et de Muhammad, que la paix et les bénédictions d'Allah soient sur lui, comme Prophète.",
       ur: "میں اللہ کے رب ہونے پر، اسلام کے دین ہونے پر، اور محمد صلی اللہ علیہ وسلم کے نبی ہونے پر راضی ہوں۔",
     },
-    source: { en: "Ahmad · Abu Dawud · Tirmidhi", fr: "Ahmad · Abou Dawoud · Tirmidhi", ur: "مسند احمد · ابو داؤد · ترمذی" },
+    source: {
+      en: "Ahmad · Abu Dawud · Tirmidhi",
+      fr: "Ahmad · Abou Dawoud · Tirmidhi",
+      ur: "مسند احمد · ابو داؤد · ترمذی",
+    },
     times: 3,
   },
   "ever-living": {
-    title: { en: "O Ever-Living, set my affairs right", fr: "Ô Vivant, réforme toutes mes affaires", ur: "یا حی یا قیوم" },
-    arabic: [
-      "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغيثُ أَصْلِحْ لِي شَأْنِيَ كُلَّهُ وَلاَ تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ",
-    ],
+    title: {
+      en: "O Ever-Living, set my affairs right",
+      fr: "Ô Vivant, réforme toutes mes affaires",
+      ur: "یا حی یا قیوم",
+    },
+    arabic: ["يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغيثُ أَصْلِحْ لِي شَأْنِيَ كُلَّهُ وَلاَ تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ"],
     translations: {
       en: "O Ever-Living, O Sustainer of all, by Your mercy I seek help. Set right all my affairs and do not leave me to myself, even for the blink of an eye.",
       fr: "Ô Vivant, ô Toi qui subsistes par Toi-même, c'est par Ta miséricorde que j'implore secours. Réforme pour moi toutes mes affaires et ne me laisse pas à moi-même, ne serait-ce que le temps d'un clin d'œil.",
@@ -467,9 +539,7 @@ export const LIBRARY: Record<string, DuaContent> = {
   },
   "glory-and-praise": {
     title: { en: "Glory and praise", fr: "Gloire et louange", ur: "تسبیح و تحمید" },
-    arabic: [
-      "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
-    ],
+    arabic: ["سُبْحَانَ اللَّهِ وَبِحَمْدِهِ"],
     translations: {
       en: "Glory be to Allah, and praise be to Him.",
       fr: "Gloire et louange à Allah.",
@@ -480,22 +550,26 @@ export const LIBRARY: Record<string, DuaContent> = {
   },
   "none-but-allah": {
     title: { en: "None but Allah, alone", fr: "Nul autre qu'Allah, Seul", ur: "کلمۂ توحید" },
-    arabic: [
-      "لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
-    ],
+    arabic: ["لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ"],
     translations: {
       en: "None has the right to be worshipped except Allah, alone, without partner. To Him belong all sovereignty and praise, and He has power over all things.",
       fr: "Nul ne mérite d'être adoré sauf Allah, Seul, sans associé. À Lui la royauté, à Lui la louange, et Il est capable de toute chose.",
       ur: "اللہ کے سوا کوئی معبود نہیں، وہ اکیلا ہے، اس کا کوئی شریک نہیں، اسی کی بادشاہی ہے اور اسی کے لیے سب تعریف ہے، اور وہ ہر چیز پر قادر ہے۔",
     },
-    source: { en: "Abu Dawud · Ibn Majah · Ahmad", fr: "Abou Dawoud · Ibn Majah · Ahmad", ur: "ابو داؤد · ابن ماجہ · مسند احمد" },
+    source: {
+      en: "Abu Dawud · Ibn Majah · Ahmad",
+      fr: "Abou Dawoud · Ibn Majah · Ahmad",
+      ur: "ابو داؤد · ابن ماجہ · مسند احمد",
+    },
     times: 10,
   },
   "glory-beyond-count": {
-    title: { en: "Glory beyond count", fr: "Gloire sans mesure", ur: "مخلوق کی تعداد کے برابر تسبیح" },
-    arabic: [
-      "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ: عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ",
-    ],
+    title: {
+      en: "Glory beyond count",
+      fr: "Gloire sans mesure",
+      ur: "مخلوق کی تعداد کے برابر تسبیح",
+    },
+    arabic: ["سُبْحَانَ اللَّهِ وَبِحَمْدِهِ: عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ"],
     translations: {
       en: "Glory be to Allah, and praise be to Him, as many times as the number of His creation, as much as pleases Him, as heavy as His Throne, and as much as the ink of His words.",
       fr: "Gloire et louange à Allah, autant que le nombre de Ses créatures, autant qu'il Lui plaît, autant que le poids de Son Trône et autant que l'encre de Ses paroles.",
@@ -511,9 +585,7 @@ export const LIBRARY: Record<string, DuaContent> = {
       fr: "Après la prière de l'aube",
       ur: "نمازِ فجر کے بعد",
     },
-    arabic: [
-      "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْماً نَافِعاً، وَرِزْقاً طَيِّباً، وَعَمَلاً مُتَقَبَّلاً",
-    ],
+    arabic: ["اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْماً نَافِعاً، وَرِزْقاً طَيِّباً، وَعَمَلاً مُتَقَبَّلاً"],
     translations: {
       en: "O Allah, I ask You for knowledge that benefits, provision that is good, and deeds that are accepted.",
       fr: "Ô Allah, je Te demande une science utile, une subsistance bonne et pure, et des œuvres agréées.",
@@ -523,22 +595,26 @@ export const LIBRARY: Record<string, DuaContent> = {
   },
   "seeking-forgiveness": {
     title: { en: "Seeking forgiveness", fr: "La demande de pardon", ur: "استغفار" },
-    arabic: [
-      "أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ",
-    ],
+    arabic: ["أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ"],
     translations: {
       en: "I seek Allah's forgiveness and I turn to Him in repentance.",
       fr: "Je demande pardon à Allah et je me repens à Lui.",
       ur: "میں اللہ سے بخشش مانگتا ہوں اور اسی کی طرف توبہ کرتا ہوں۔",
     },
-    source: { en: "Sahih al-Bukhari · Sahih Muslim", fr: "Sahih al-Boukhari · Sahih Muslim", ur: "صحیح بخاری · صحیح مسلم" },
+    source: {
+      en: "Sahih al-Bukhari · Sahih Muslim",
+      fr: "Sahih al-Boukhari · Sahih Muslim",
+      ur: "صحیح بخاری · صحیح مسلم",
+    },
     times: 100,
   },
   "perfect-words": {
-    title: { en: "Refuge in Allah's perfect words", fr: "Refuge dans les paroles parfaites d'Allah", ur: "اللہ کے کامل کلمات کی پناہ" },
-    arabic: [
-      "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",
-    ],
+    title: {
+      en: "Refuge in Allah's perfect words",
+      fr: "Refuge dans les paroles parfaites d'Allah",
+      ur: "اللہ کے کامل کلمات کی پناہ",
+    },
+    arabic: ["أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ"],
     translations: {
       en: "I take refuge in Allah's perfect words from the evil He has created.",
       fr: "Je cherche refuge dans les paroles parfaites d'Allah contre le mal de ce qu'Il a créé.",
@@ -549,9 +625,7 @@ export const LIBRARY: Record<string, DuaContent> = {
   },
   "blessings-on-the-prophet": {
     title: { en: "Blessings on the Prophet", fr: "Prière sur le Prophète", ur: "درود شریف" },
-    arabic: [
-      "اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ",
-    ],
+    arabic: ["اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ"],
     translations: {
       en: "O Allah, send Your blessings and peace upon our Prophet Muhammad.",
       fr: "Ô Allah, accorde Tes éloges et Ta paix à notre Prophète Muhammad.",
@@ -560,17 +634,14 @@ export const LIBRARY: Record<string, DuaContent> = {
     source: { en: "at-Tabarani", fr: "at-Tabarani", ur: "طبرانی" },
     times: 10,
   },
-  "talbiyah": {
+  talbiyah: {
     title: { en: "Talbiyah", fr: "La Talbiya", ur: "تلبیہ" },
     occasion: {
       en: "From entering ihram until you begin Tawaf",
       fr: "De l'entrée en ihram jusqu'au début du Tawaf",
       ur: "احرام باندھنے سے طواف شروع کرنے تک",
     },
-    arabic: [
-      "لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لاَ شَرِيكَ لَكَ لَبَّيْكَ،",
-      "إِنَّ الْحَمْدَ، وَالنِّعْمَةَ، لَكَ وَالْمُلْكَ، لاَ شَرِيكَ لَكَ",
-    ],
+    arabic: ["لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لاَ شَرِيكَ لَكَ لَبَّيْكَ،", "إِنَّ الْحَمْدَ، وَالنِّعْمَةَ، لَكَ وَالْمُلْكَ، لاَ شَرِيكَ لَكَ"],
     translations: {
       en: "Here I am, O Allah, here I am. Here I am, You have no partner, here I am. Truly all praise, grace and sovereignty belong to You. You have no partner.",
       fr: "Me voici, ô Allah, me voici. Me voici, Tu n'as aucun associé, me voici. Certes la louange, le bienfait et la royauté T'appartiennent. Tu n'as aucun associé.",
@@ -604,15 +675,17 @@ export const LIBRARY: Record<string, DuaContent> = {
       fr: "Tawaf : sur ce tronçon à chaque tour. Ailleurs, invoquez librement",
       ur: "طواف: ہر چکر میں اس حصے پر۔ باقی طواف میں جو دعا چاہیں مانگیں",
     },
-    arabic: [
-      "﴿رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ﴾",
-    ],
+    arabic: ["﴿رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ﴾"],
     translations: {
       en: "Our Lord, give us what is good in this world and what is good in the Hereafter, and protect us from the punishment of the Fire.",
       fr: "Notre Seigneur, accorde-nous le bien ici-bas et le bien dans l'au-delà, et préserve-nous du châtiment du Feu.",
       ur: "اے ہمارے رب! ہمیں دنیا میں بھلائی عطا فرما اور آخرت میں بھی بھلائی عطا فرما، اور ہمیں آگ کے عذاب سے بچا۔",
     },
-    source: { en: "Quran 2:201 · Abu Dawud", fr: "Coran 2:201 · Abou Dawoud", ur: "قرآن ۲:۲۰۱ · ابو داؤد" },
+    source: {
+      en: "Quran 2:201 · Abu Dawud",
+      fr: "Coran 2:201 · Abou Dawoud",
+      ur: "قرآن ۲:۲۰۱ · ابو داؤد",
+    },
   },
   "maqam-ibrahim": {
     title: { en: "At Maqam Ibrahim", fr: "Au Maqam Ibrahim", ur: "مقامِ ابراہیم پر" },
@@ -627,7 +700,11 @@ export const LIBRARY: Record<string, DuaContent> = {
       fr: "Et prenez la Station d'Ibrahim comme lieu de prière.",
       ur: "اور مقامِ ابراہیم کو نماز کی جگہ بنا لو۔",
     },
-    source: { en: "Quran 2:125 · Sahih Muslim", fr: "Coran 2:125 · Sahih Muslim", ur: "قرآن ۲:۱۲۵ · صحیح مسلم" },
+    source: {
+      en: "Quran 2:125 · Sahih Muslim",
+      fr: "Coran 2:125 · Sahih Muslim",
+      ur: "قرآن ۲:۱۲۵ · صحیح مسلم",
+    },
   },
   "approaching-safa": {
     title: { en: "Approaching Safa", fr: "En approchant de Safa", ur: "صفا کے قریب پہنچ کر" },
@@ -642,7 +719,11 @@ export const LIBRARY: Record<string, DuaContent> = {
       fr: "Certes, Safa et Marwa font partie des rites sacrés d'Allah. Je commence par ce par quoi Allah a commencé.",
       ur: "بے شک صفا اور مروہ اللہ کی نشانیوں میں سے ہیں۔ میں اسی سے شروع کرتا ہوں جس سے اللہ نے شروع کیا۔",
     },
-    source: { en: "Quran 2:158 · Sahih Muslim", fr: "Coran 2:158 · Sahih Muslim", ur: "قرآن ۲:۱۵۸ · صحیح مسلم" },
+    source: {
+      en: "Quran 2:158 · Sahih Muslim",
+      fr: "Coran 2:158 · Sahih Muslim",
+      ur: "قرآن ۲:۱۵۸ · صحیح مسلم",
+    },
   },
   "on-safa-marwah": {
     title: { en: "On Safa and Marwah", fr: "Sur Safa et Marwa", ur: "صفا اور مروہ پر" },

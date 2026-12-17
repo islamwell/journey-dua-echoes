@@ -39,7 +39,11 @@ const ICONS: Record<Category, ReactNode> = {
   // A crescent with two stars that twinkle in turn.
   evening: (
     <svg {...svg}>
-      <path fill="currentColor" stroke="none" d="M13.2 3.2a8.8 8.8 0 1 0 7.6 12.9A7.4 7.4 0 0 1 13.2 3.2Z" />
+      <path
+        fill="currentColor"
+        stroke="none"
+        d="M13.2 3.2a8.8 8.8 0 1 0 7.6 12.9A7.4 7.4 0 0 1 13.2 3.2Z"
+      />
       <path
         className="animate-twinkle"
         fill="currentColor"
@@ -60,7 +64,14 @@ const ICONS: Record<Category, ReactNode> = {
   // The Ka'bah with a ring circling it, as in Tawaf.
   umrah: (
     <svg {...svg}>
-      <circle className="animate-turn" cx="12" cy="12" r="10.2" strokeWidth="1.5" strokeDasharray="2.2 4.2" />
+      <circle
+        className="animate-turn"
+        cx="12"
+        cy="12"
+        r="10.2"
+        strokeWidth="1.5"
+        strokeDasharray="2.2 4.2"
+      />
       <rect x="7.2" y="7.4" width="9.6" height="9.6" rx="1.2" fill="currentColor" stroke="none" />
       <path d="M7.2 10.6h9.6" stroke="var(--cat-b)" strokeWidth="1.6" strokeLinecap="butt" />
     </svg>
@@ -99,9 +110,20 @@ export function CategoryTabs({
                 )}
               >
                 {ICONS[category]}
-                <span aria-hidden className={cn("grid transition-[grid-template-columns,opacity] duration-300 motion-reduce:transition-none", active ? "grid-cols-[1fr] opacity-100" : "grid-cols-[0fr] opacity-0")}>
+                <span
+                  aria-hidden
+                  className={cn(
+                    "grid transition-[grid-template-columns,opacity] duration-300 motion-reduce:transition-none",
+                    active ? "grid-cols-[1fr] opacity-100" : "grid-cols-[0fr] opacity-0",
+                  )}
+                >
                   <span className="overflow-hidden">
-                    <span data-testid={active ? "section-name" : undefined} className="block whitespace-nowrap text-sm font-semibold ur:font-urdu ur:text-lg ur:leading-loose">{t.category[category]}</span>
+                    <span
+                      data-testid={active ? "section-name" : undefined}
+                      className="block whitespace-nowrap text-sm font-semibold ur:font-urdu ur:text-lg ur:leading-loose"
+                    >
+                      {t.category[category]}
+                    </span>
                   </span>
                 </span>
               </span>

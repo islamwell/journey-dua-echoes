@@ -3,6 +3,7 @@
 ## What you will get
 
 ### 1. Settings button
+
 A gear button in the top bar opens a settings sheet that slides up from the bottom. Every choice is remembered on the device and works offline.
 
 - **Translations shown**: switch English, French and Urdu on or off independently (any combination, including Arabic only).
@@ -14,6 +15,7 @@ A gear button in the top bar opens a settings sheet that slides up from the bott
 - **Reset to defaults** link at the bottom.
 
 ### 2. Continuous play to the next dua
+
 - When the switch is on, a dua that finishes moves straight on to the next one, and the Read screen slides to follow it. It stops after the last dua.
 - When off, each dua stops at its end, as it does now.
 - "Repeat this dua" still wins: if repeat is on, the same dua loops.
@@ -21,6 +23,7 @@ A gear button in the top bar opens a settings sheet that slides up from the bott
 - The lock-screen next/previous controls keep working the same way.
 
 ### 3. Nature view (inspired by your picture)
+
 A second look you can switch to at any time; the current look stays as "Normal".
 
 ```text
@@ -47,6 +50,7 @@ A second look you can switch to at any time; the current look stays as "Normal".
 - Text stays readable: a gentle darkening behind long translations so nothing is lost against the dunes.
 
 ### 4. Colour, gradients and micro-animations (both views)
+
 - Normal view gets richer: teal-to-sand gradients on the main buttons, source chip and progress bar, a soft gradient wash behind the pattern, and warmer card shadows.
 - Motion, all short and gentle:
   - Dua content fades and rises in when you change dua; translations follow one after another.
@@ -57,6 +61,7 @@ A second look you can switch to at any time; the current look stays as "Normal".
 - Anyone whose phone is set to "reduce motion" gets the same screens without the movement.
 
 ## Build order
+
 1. Settings storage and the settings sheet (translations, app language, text sizes, continuous play, view, light/dark, reset).
 2. Apply settings to the Read and Listen screens and the player.
 3. Continuous play behaviour.
@@ -65,6 +70,7 @@ A second look you can switch to at any time; the current look stays as "Normal".
 6. Check on a phone-sized screen in both views, light and dark, all three app languages, smallest and largest text sizes, and audio moving from dua to dua.
 
 ## Technical details
+
 - New `src/settings/` module: a typed settings object (`translations: Lang[]`, `uiLang`, `arabicScale`, `translationScale`, `continuous`, `view: "normal" | "nature"`, `theme`) in a React context, saved to `localStorage`, read after hydration to avoid mismatches. The existing pre-paint boot script is extended to set `data-view` and `.dark` on `<html>` so there is no flash. `use-theme.ts` folds into this.
 - Text sizes are CSS variables (`--arabic-scale`, `--translation-scale`) multiplied into the existing `text-arabic` / translation utilities, so no per-component sizing.
 - UI strings move to `src/i18n/strings.ts` keyed by `Lang`; `<html lang dir>` follows the app language. Dua content stays in `src/data/duas.ts` unchanged (adding a dua remains one entry plus one audio file); the `occasion` line becomes a `Localized` field so it follows the app language.
@@ -76,5 +82,6 @@ A second look you can switch to at any time; the current look stays as "Normal".
 - Fonts and script pairing are untouched: Arabic stays PDMS Saleem QuranFont, Urdu stays Jameel Noori Nastaleeq.
 
 ## Optional ideas (not included unless you want them)
+
 - A third "Night" nature scene for dark hours.
 - Leaf chips on the Read screen as quick jumps between duas.

@@ -2,6 +2,7 @@ import { AUDIO_URLS } from "@/data/duas";
 
 const SW_URL = "/sw.js";
 export const AUDIO_CACHE = "safar-audio";
+export const PAGES_CACHE = "safar-pages";
 /** Fired on window whenever another recitation has been saved. */
 export const OFFLINE_EVENT = "offline-progress";
 const PAGES = ["/", "/listen"];
@@ -75,13 +76,11 @@ async function saveRecitations() {
 }
 
 let saving = false;
-async function saveEverything(scope: string) {
+async function saveEverything() {
   if (saving || !navigator.onLine) return;
   saving = true;
   try {
-    await refreshPages(`workbox-runtime-${scope}`, [
-      ...new Set([window.location.pathname, ...PAGES]),
-    ]);
+    await refreshPages(PAGES_CACHE, [...new Set([window.location.pathname, ...PAGES])]);
     await saveRecitations();
   } finally {
     saving = false;
@@ -96,13 +95,13 @@ export async function registerOfflineSupport() {
       await unregisterAppWorkers();
       return;
     }
-    const registration = await navigator.serviceWorker.register(SW_URL, { scope: "/" });
+    await navigator.serviceWorker.register(SW_URL, { scope: "/" });
     await navigator.serviceWorker.ready;
     // Ask the phone not to clear the saved duas when it runs low on space.
     void navigator.storage?.persist?.().catch(() => false);
     // Save every screen and every recitation so the whole app opens without a connection.
-    window.addEventListener("online", () => void saveEverything(registration.scope));
-    await saveEverything(registration.scope);
+    window.addEventListener("online", () => void saveEverything());
+    await saveEverything();
   } catch {
     // Offline support is best-effort; the app still works online.
   }

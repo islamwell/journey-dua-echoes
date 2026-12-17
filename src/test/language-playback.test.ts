@@ -1,14 +1,23 @@
 import { describe, expect, it } from "vitest";
 import { arabicOpening, nextPlaybackSpeed } from "@/audio/player";
 import { DUAS } from "@/data/duas";
-import { deviceDefaults, deviceTranslation, parseSettings, visibleTranslations } from "@/settings/core";
+import {
+  deviceDefaults,
+  deviceTranslation,
+  parseSettings,
+  visibleTranslations,
+} from "@/settings/core";
 import { shareText } from "@/lib/share";
 
 describe("first-visit translation", () => {
   it.each(["no-NO", "nb-NO", "nn-NO"])("uses Bokmål for %s", (locale) => {
     expect(deviceDefaults([locale]).translations).toEqual(["no"]);
   });
-  it.each([["en-GB", "en"], ["fr-CA", "fr"], ["ur-PK", "ur"]])("uses only the device language %s", (locale, expected) => {
+  it.each([
+    ["en-GB", "en"],
+    ["fr-CA", "fr"],
+    ["ur-PK", "ur"],
+  ])("uses only the device language %s", (locale, expected) => {
     expect(deviceDefaults([locale]).translations).toEqual([expected]);
   });
   it("falls back to English when none of the device languages is supported", () => {
@@ -18,11 +27,15 @@ describe("first-visit translation", () => {
     expect(deviceTranslation(["de-DE", "fr-FR", "en-US"])).toBe("fr");
   });
   it("preserves hidden translations and uses the matching saved language", () => {
-    expect(parseSettings({ translations: ["en", "ur"] }, deviceDefaults(["nb-NO"])).translations).toEqual(["no"]);
+    expect(
+      parseSettings({ translations: ["en", "ur"] }, deviceDefaults(["nb-NO"])).translations,
+    ).toEqual(["no"]);
     expect(parseSettings({ translations: [] }, deviceDefaults(["nb-NO"])).translations).toEqual([]);
   });
   it("keeps Norwegian selectable and in the sharing message", () => {
-    expect(visibleTranslations(parseSettings({ uiLang: "no", translations: ["no"] }))).toEqual(["no"]);
+    expect(visibleTranslations(parseSettings({ uiLang: "no", translations: ["no"] }))).toEqual([
+      "no",
+    ]);
     const dua = DUAS[0];
     if (!dua) throw new Error("Missing dua");
     expect(shareText(dua, { lang: "en", translations: ["no"] })).toContain(dua.translations.no);

@@ -3,6 +3,7 @@
 ## What you will get
 
 ### 1. A third view called Palm Tree
+
 Settings will offer **Normal**, **Nature**, and **Palm Tree**. The existing Normal and Nature views stay available, and all reading, listening, translation, text-size, and continuous-play controls work the same in Palm Tree.
 
 The first Palm Tree background will be an original painted moonlit oasis inspired by your reference: tall palm silhouettes, a deep blue night sky, a soft moon glow, still water, and warm sand highlights.
@@ -28,6 +29,7 @@ The first Palm Tree background will be an original painted moonlit oasis inspire
 - Palm Tree is a complete theme over the existing screens, not a separate copy of the app.
 
 ### 2. A mixed collection of seven backgrounds
+
 The collection combines original painted scenes and realistic landscape photography, all centered on palms, oases, desert nights, and peaceful dawn light.
 
 - **Available immediately:** the painted moonlit oasis inspired by your attachment.
@@ -36,6 +38,7 @@ The collection combines original painted scenes and realistic landscape photogra
 - Photographs are downloaded and shipped inside the app, never loaded from a photo website at runtime. Photographer/source credits appear with the collection.
 
 ### 3. A fresh background every day
+
 Palm Tree chooses one unlocked background per local calendar day and keeps it for that whole day. On the next day, it rotates to the next unlocked scene.
 
 A newly unlocked background appears immediately as the reward for that day, then joins the regular daily rotation. Locked backgrounds never appear until unlocked, and changing the view away from Palm Tree does not lose progress.
@@ -47,6 +50,7 @@ Settings gains a **Palm Tree backgrounds** area with:
 - A clear indication of which scene is showing today.
 
 ### 4. Unlocking through days in a row
+
 A day counts when either of these happens:
 
 - A dua remains open and visible for at least **10 seconds**; or

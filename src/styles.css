@@ -191,7 +191,6 @@
   --ring: oklch(0.7 0.06 82);
 }
 
-
 /* Nature view: cream text and amber light over the painted dusk scene. */
 :root[data-view="nature"] {
   color-scheme: dark;
@@ -298,11 +297,18 @@
   direction: rtl;
   text-align: center;
   font-size: calc(clamp(1.85rem, 7.4vw, 2.6rem) * var(--arabic-scale, 1));
-  /* 37% tighter than the original 2.05, as the user asked. */
-  line-height: 1.29;
+  line-height: 1.42;
   word-spacing: 0.06em;
   text-wrap: balance;
   font-feature-settings: "kern", "liga", "calt";
+  text-shadow: 0 1px 2px oklch(0.2 0.035 205 / 18%);
+  .dark &,
+  [data-view="nature"] &,
+  [data-view="palm"] & {
+    text-shadow:
+      0 1px 3px oklch(0.1 0.03 225 / 72%),
+      0 2px 12px oklch(0.12 0.04 225 / 50%);
+  }
 }
 
 @utility text-urdu {
@@ -342,20 +348,35 @@
 @utility leaf {
   border-radius: 90% 8% 90% 8% / 100% 14% 100% 14%;
   background-image:
-    linear-gradient(172deg, transparent 49.4%, oklch(1 0 0 / 14%) 49.7%, oklch(1 0 0 / 14%) 50.3%, transparent 50.6%),
+    linear-gradient(
+      172deg,
+      transparent 49.4%,
+      oklch(1 0 0 / 14%) 49.7%,
+      oklch(1 0 0 / 14%) 50.3%,
+      transparent 50.6%
+    ),
     linear-gradient(135deg, oklch(0.56 0.08 128), oklch(0.4 0.07 140));
-  box-shadow: 0 10px 22px -10px oklch(0.2 0.05 40 / 70%), inset 0 1px 0 oklch(1 0 0 / 18%);
+  box-shadow:
+    0 10px 22px -10px oklch(0.2 0.05 40 / 70%),
+    inset 0 1px 0 oklch(1 0 0 / 18%);
 }
 
 @utility leaf-flip {
   border-radius: 8% 90% 8% 90% / 14% 100% 14% 100%;
   background-image:
-    linear-gradient(8deg, transparent 49.4%, oklch(1 0 0 / 14%) 49.7%, oklch(1 0 0 / 14%) 50.3%, transparent 50.6%),
+    linear-gradient(
+      8deg,
+      transparent 49.4%,
+      oklch(1 0 0 / 14%) 49.7%,
+      oklch(1 0 0 / 14%) 50.3%,
+      transparent 50.6%
+    ),
     linear-gradient(225deg, oklch(0.56 0.08 128), oklch(0.4 0.07 140));
 }
 
 @utility text-scene {
-  [data-view="nature"] &, [data-view="palm"] & {
+  [data-view="nature"] &,
+  [data-view="palm"] & {
     text-shadow: 0 1px 14px oklch(0.2 0.04 40 / 45%);
   }
 }
@@ -376,8 +397,13 @@
 }
 
 @keyframes eq {
-  0%, 100% { transform: scaleY(0.35); }
-  50% { transform: scaleY(1); }
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
 }
 
 @utility animate-eq {
@@ -390,54 +416,107 @@
 
 /* ---------- Motion: short and gentle, off when the phone asks for less motion ---------- */
 @keyframes rise {
-  from { opacity: 0; transform: translateY(14px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes halo {
-  0% { opacity: 0.7; transform: scale(1); }
-  70%, 100% { opacity: 0; transform: scale(1.38); }
+  0% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(1.38);
+  }
 }
 
 @keyframes drift {
-  from { transform: translateX(-12%); }
-  to { transform: translateX(12%); }
+  from {
+    transform: translateX(-12%);
+  }
+  to {
+    transform: translateX(12%);
+  }
 }
 
 @keyframes breathe {
-  0%, 100% { opacity: 0.55; transform: translate(-50%, -50%) scale(1); }
-  50% { opacity: 0.9; transform: translate(-50%, -50%) scale(1.12); }
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(1.12);
+  }
 }
 
-
 @keyframes pop {
-  0% { transform: scale(0.85); }
-  60% { transform: scale(1.08); }
-  100% { transform: scale(1); }
+  0% {
+    transform: scale(0.85);
+  }
+  60% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
 }
 
 @keyframes glide {
-  0%, 100% { transform: translate(-1px, 1px) rotate(0deg); }
-  50% { transform: translate(1.5px, -1.5px) rotate(-6deg); }
+  0%,
+  100% {
+    transform: translate(-1px, 1px) rotate(0deg);
+  }
+  50% {
+    transform: translate(1.5px, -1.5px) rotate(-6deg);
+  }
 }
 
 @keyframes turn {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @keyframes twinkle {
-  0%, 100% { opacity: 0.25; transform: scale(0.7); }
-  50% { opacity: 1; transform: scale(1.15); }
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.7);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
 }
 
 @keyframes scene {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes reward {
-  from { opacity: 0; transform: translateY(-12px) scale(0.97); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+  from {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 /* Plays each time a dua becomes the one on screen; --i staggers the pieces. */
@@ -477,7 +556,6 @@
   animation: breathe 7s ease-in-out infinite;
 }
 
-
 @utility animate-pop {
   animation: pop 0.28s ease-out;
 }
@@ -500,15 +578,29 @@
 }
 
 /* ---------- Section buttons: one colour pair per section ---------- */
-[data-cat="travel"] { --cat-a: oklch(0.66 0.14 235); --cat-b: oklch(0.6 0.11 190); }
-[data-cat="morning"] { --cat-a: oklch(0.76 0.16 72); --cat-b: oklch(0.64 0.19 22); }
-[data-cat="evening"] { --cat-a: oklch(0.48 0.17 275); --cat-b: oklch(0.6 0.18 312); }
-[data-cat="umrah"] { --cat-a: oklch(0.52 0.12 160); --cat-b: oklch(0.74 0.14 86); }
+[data-cat="travel"] {
+  --cat-a: oklch(0.66 0.14 235);
+  --cat-b: oklch(0.6 0.11 190);
+}
+[data-cat="morning"] {
+  --cat-a: oklch(0.76 0.16 72);
+  --cat-b: oklch(0.64 0.19 22);
+}
+[data-cat="evening"] {
+  --cat-a: oklch(0.48 0.17 275);
+  --cat-b: oklch(0.6 0.18 312);
+}
+[data-cat="umrah"] {
+  --cat-a: oklch(0.52 0.12 160);
+  --cat-b: oklch(0.74 0.14 86);
+}
 
 @utility cat-chip {
   background-color: color-mix(in oklab, var(--cat-a) 14%, var(--card));
   color: color-mix(in oklab, var(--cat-a) 82%, black);
-  transition: scale 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.3s ease;
+  transition:
+    scale 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.3s ease;
   .dark &,
   [data-view="nature"] &,
   [data-view="palm"] & {
@@ -524,7 +616,9 @@
   background-image: linear-gradient(135deg, var(--cat-a), var(--cat-b));
   color: oklch(0.99 0.01 90);
   scale: 1;
-  box-shadow: 0 6px 18px -6px var(--cat-a), 0 0 0 2px color-mix(in oklab, var(--cat-b) 45%, transparent);
+  box-shadow:
+    0 6px 18px -6px var(--cat-a),
+    0 0 0 2px color-mix(in oklab, var(--cat-b) 45%, transparent);
   .dark &,
   [data-view="nature"] &,
   [data-view="palm"] & {
@@ -564,7 +658,11 @@
 }
 
 @utility press {
-  transition: transform 0.15s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.15s ease,
+    background-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
   &:active {
     transform: scale(0.94);
   }

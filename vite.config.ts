@@ -10,28 +10,22 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import { VitePWA } from "vite-plugin-pwa";
 
-import cloudyOasis from "./src/assets/palm/cloudy-oasis.webp.asset.json";
-import cloudyOasisThumb from "./src/assets/palm/cloudy-oasis-thumb.webp.asset.json";
-import desertPalms from "./src/assets/palm/desert-palms.webp.asset.json";
-import desertPalmsThumb from "./src/assets/palm/desert-palms-thumb.webp.asset.json";
-import omanOasis from "./src/assets/palm/oman-oasis.webp.asset.json";
-import omanOasisThumb from "./src/assets/palm/oman-oasis-thumb.webp.asset.json";
-
-// Stable asset URLs are precached too, so photo unlocks work with no connection.
-const PALM_PHOTO_ASSETS = [
-  cloudyOasis,
-  cloudyOasisThumb,
-  desertPalms,
-  desertPalmsThumb,
-  omanOasis,
-  omanOasisThumb,
-];
+const isLovableSandbox =
+  process.env["LOVABLE_SANDBOX"] === "1" || Boolean(process.env["DEV_SERVER__PROJECT_PATH"]);
+const clientOutDir = isLovableSandbox ? "dist/client" : ".output/public";
 
 export default defineConfig({
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
+  },
+  nitro: {
+    cloudflare: {
+      wrangler: {
+        name: "journey-dua-echoes",
+      },
+    } as { nodeCompat?: boolean; deployConfig?: boolean },
   },
   vite: {
     plugins: [
@@ -41,17 +35,13 @@ export default defineConfig({
         injectRegister: null, // src/lib/register-sw.ts is the only registrar
         devOptions: { enabled: false },
         filename: "sw.js",
-        outDir: "dist/client",
+        outDir: clientOutDir,
         manifest: false, // public/manifest.webmanifest
         workbox: {
-          globDirectory: "dist/client",
+          globDirectory: clientOutDir,
           globPatterns: ["**/*.{js,css,woff2,svg,png,webp,webmanifest}"],
           // The Urdu Nastaleeq font is about 5.5 MB and must be available offline.
           maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
-          additionalManifestEntries: PALM_PHOTO_ASSETS.map((asset) => ({
-            url: asset.url,
-            revision: asset.asset_id,
-          })),
           navigateFallback: null,
           cleanupOutdatedCaches: true,
           clientsClaim: true,
@@ -62,6 +52,7 @@ export default defineConfig({
                 request.mode === "navigate" && !url.pathname.startsWith("/~oauth"),
               handler: "NetworkFirst",
               options: {
+                cacheName: "safar-pages",
                 networkTimeoutSeconds: 4,
                 matchOptions: { ignoreSearch: true, ignoreVary: true },
               },

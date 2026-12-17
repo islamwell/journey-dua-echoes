@@ -18,7 +18,10 @@ const en = {
   offlineSaving: (saved: number, total: number) => `saving for offline use, ${saved} of ${total}`,
   textsFrom: "Texts and recordings from",
   sections: "Sections",
-  category: { travel: "Travel", morning: "Morning", evening: "Evening", umrah: "Umrah" } as Record<Category, string>,
+  category: { travel: "Travel", morning: "Morning", evening: "Evening", umrah: "Umrah" } as Record<
+    Category,
+    string
+  >,
   times: (n: number) => `${n} times`,
   recitationBy: (names: string) => `Recitation by ${names}`,
   and: " and ",
@@ -43,7 +46,7 @@ const en = {
   nature: "Nature",
   palm: "Tree",
   palmBackgrounds: "Tree backgrounds",
-  dayStreak: (n: number) => n === 1 ? "1 day in a row" : `${n} days in a row`,
+  dayStreak: (n: number) => (n === 1 ? "1 day in a row" : `${n} days in a row`),
   nextBackground: (n: number) => `Next background at ${n} days`,
   allBackgrounds: "All backgrounds unlocked",
   daysTotal: (n: number) => `${n} days`,
@@ -103,7 +106,7 @@ const fr: Strings = {
   nature: "Nature",
   palm: "Arbre",
   palmBackgrounds: "Arrière-plans Arbre",
-  dayStreak: (n) => n === 1 ? "1 jour consécutif" : `${n} jours consécutifs`,
+  dayStreak: (n) => (n === 1 ? "1 jour consécutif" : `${n} jours consécutifs`),
   nextBackground: (n) => `Prochain arrière-plan à ${n} jours`,
   allBackgrounds: "Tous les arrière-plans sont débloqués",
   daysTotal: (n) => `${n} jours`,
@@ -182,35 +185,79 @@ const ur: Strings = {
 };
 
 const no: Strings = {
-  read: "Les", listen: "Lytt", settings: "Innstillinger",
-  duaOf: (n, total) => `Dua ${n} av ${total}`, pause: "Pause", play: "Spill av", playAll: "Spill alle",
-  playDua: (title) => `Spill ${title}`, pauseDua: (title) => `Sett ${title} på pause`, readDua: (title) => `Les ${title}`,
-  recitations: (n) => `${n} resitasjoner`, offlineReady: "lagret for bruk uten nett",
+  read: "Les",
+  listen: "Lytt",
+  settings: "Innstillinger",
+  duaOf: (n, total) => `Dua ${n} av ${total}`,
+  pause: "Pause",
+  play: "Spill av",
+  playAll: "Spill alle",
+  playDua: (title) => `Spill ${title}`,
+  pauseDua: (title) => `Sett ${title} på pause`,
+  readDua: (title) => `Les ${title}`,
+  recitations: (n) => `${n} resitasjoner`,
+  offlineReady: "lagret for bruk uten nett",
   offlineSaving: (saved, total) => `lagrer for bruk uten nett, ${saved} av ${total}`,
-  textsFrom: "Tekster og opptak fra", sections: "Kategorier",
+  textsFrom: "Tekster og opptak fra",
+  sections: "Kategorier",
   category: { travel: "Reise", morning: "Morgen", evening: "Kveld", umrah: "Umrah" },
-  times: (n) => `${n} ganger`, recitationBy: (names) => `Resitasjon av ${names}`, and: " og ",
-  prevOnScreen: "Vis forrige dua", nextOnScreen: "Vis neste dua", prevDua: "Forrige dua", nextDua: "Neste dua",
-  repeat: "Gjenta denne duaen", speed: (s) => `Avspillingshastighet ${s}×`, position: "Posisjon", player: "Lydspiller",
+  times: (n) => `${n} ganger`,
+  recitationBy: (names) => `Resitasjon av ${names}`,
+  and: " og ",
+  prevOnScreen: "Vis forrige dua",
+  nextOnScreen: "Vis neste dua",
+  prevDua: "Forrige dua",
+  nextDua: "Neste dua",
+  repeat: "Gjenta denne duaen",
+  speed: (s) => `Avspillingshastighet ${s}×`,
+  position: "Posisjon",
+  player: "Lydspiller",
   playError: "Denne resitasjonen kunne ikke spilles av. Trykk på spill av for å prøve igjen.",
-  translationsShown: "Vis oversettelse", appLanguage: "Språk", arabicSize: "Arabisk tekststørrelse",
-  translationSize: "Oversettelsens tekststørrelse", translationSample: "Å Allah, gjør denne reisen lett for oss.",
-  continuous: "Kontinuerlig avspilling", continuousHint: "Fortsett til neste dua når en dua er ferdig.",
-  view: "Visning", normal: "Lys", nature: "Natur", palm: "Tre", palmBackgrounds: "Tre-bakgrunner",
-  dayStreak: (n) => n === 1 ? "1 dag på rad" : `${n} dager på rad`, nextBackground: (n) => `Neste bakgrunn ved ${n} dager`,
-  allBackgrounds: "Alle bakgrunner er låst opp", daysTotal: (n) => `${n} dager`, today: "I dag",
-  painting: "Maleri", photo: "Foto", backgroundUnlocked: "Ny bakgrunn låst opp", appearance: "Utseende",
-  light: "Lys", dark: "Mørk", reset: "Tilbakestill til standard", close: "Lukk",
-  closeTranslation: (name) => `Lukk ${name}-oversettelsen`, shareWhatsApp: (title) => `Del ${title} på WhatsApp`,
+  translationsShown: "Vis oversettelse",
+  appLanguage: "Språk",
+  arabicSize: "Arabisk tekststørrelse",
+  translationSize: "Oversettelsens tekststørrelse",
+  translationSample: "Å Allah, gjør denne reisen lett for oss.",
+  continuous: "Kontinuerlig avspilling",
+  continuousHint: "Fortsett til neste dua når en dua er ferdig.",
+  view: "Visning",
+  normal: "Lys",
+  nature: "Natur",
+  palm: "Tre",
+  palmBackgrounds: "Tre-bakgrunner",
+  dayStreak: (n) => (n === 1 ? "1 dag på rad" : `${n} dager på rad`),
+  nextBackground: (n) => `Neste bakgrunn ved ${n} dager`,
+  allBackgrounds: "Alle bakgrunner er låst opp",
+  daysTotal: (n) => `${n} dager`,
+  today: "I dag",
+  painting: "Maleri",
+  photo: "Foto",
+  backgroundUnlocked: "Ny bakgrunn låst opp",
+  appearance: "Utseende",
+  light: "Lys",
+  dark: "Mørk",
+  reset: "Tilbakestill til standard",
+  close: "Lukk",
+  closeTranslation: (name) => `Lukk ${name}-oversettelsen`,
+  shareWhatsApp: (title) => `Del ${title} på WhatsApp`,
 };
 
 export const STRINGS: Record<Lang, Strings> = { en, fr, ur, no };
 
 /** How each language names itself; never translated. */
-export const LANG_NAMES: Record<TranslationLang, string> = { en: "English", fr: "Français", ur: "اردو", no: "Norsk" };
+export const LANG_NAMES: Record<TranslationLang, string> = {
+  en: "English",
+  fr: "Français",
+  ur: "اردو",
+  no: "Norsk",
+};
 
 export function useStrings() {
   const { settings } = useSettings();
   const lang = settings.uiLang;
-  return { t: STRINGS[lang], lang: lang === "no" ? ("en" as const) : lang, dir: lang === "ur" ? ("rtl" as const) : ("ltr" as const) };
+  return {
+    t: STRINGS[lang],
+    lang: lang === "no" ? ("en" as const) : lang,
+    dir: lang === "ur" ? ("rtl" as const) : ("ltr" as const),
+  };
 }

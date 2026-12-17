@@ -1,12 +1,5 @@
 import type { Localized } from "@/data/duas";
 
-import cloudyOasis from "@/assets/palm/cloudy-oasis.webp.asset.json";
-import cloudyOasisThumb from "@/assets/palm/cloudy-oasis-thumb.webp.asset.json";
-import desertPalms from "@/assets/palm/desert-palms.webp.asset.json";
-import desertPalmsThumb from "@/assets/palm/desert-palms-thumb.webp.asset.json";
-import omanOasis from "@/assets/palm/oman-oasis.webp.asset.json";
-import omanOasisThumb from "@/assets/palm/oman-oasis-thumb.webp.asset.json";
-
 export type PalmSceneId =
   | "moonlit-oasis"
   | "desert-palms"
@@ -39,9 +32,9 @@ export const PALM_SCENES: readonly PalmScene[] = [
   {
     id: "desert-palms",
     name: { en: "Desert palms", fr: "Palmiers du désert", ur: "صحرائی کھجوریں" },
-    src: desertPalms.url,
-    thumb: desertPalmsThumb.url,
-    unlockAt: 2,
+    src: "/scenes/palm/desert-palms.webp",
+    thumb: "/scenes/palm/desert-palms-thumb.webp",
+    unlockAt: 1,
     kind: "photo",
     credit: {
       name: "Fiki Agung",
@@ -53,7 +46,7 @@ export const PALM_SCENES: readonly PalmScene[] = [
     name: { en: "Palms under stars", fr: "Palmiers sous les étoiles", ur: "ستاروں تلے کھجوریں" },
     src: "/scenes/palm/starlit-palms.webp",
     thumb: "/scenes/palm/starlit-palms-thumb.webp",
-    unlockAt: 3,
+    unlockAt: 1,
     kind: "painting",
   },
   {
@@ -61,15 +54,15 @@ export const PALM_SCENES: readonly PalmScene[] = [
     name: { en: "Dawn by the water", fr: "L’aube sur l’eau", ur: "آب کنارے طلوعِ صبح" },
     src: "/scenes/palm/dawn-oasis.webp",
     thumb: "/scenes/palm/dawn-oasis-thumb.webp",
-    unlockAt: 5,
+    unlockAt: 1,
     kind: "painting",
   },
   {
     id: "oman-oasis",
     name: { en: "Oman oasis", fr: "Oasis d’Oman", ur: "عمان کا واحہ" },
-    src: omanOasis.url,
-    thumb: omanOasisThumb.url,
-    unlockAt: 7,
+    src: "/scenes/palm/oman-oasis.webp",
+    thumb: "/scenes/palm/oman-oasis-thumb.webp",
+    unlockAt: 1,
     kind: "photo",
     credit: {
       name: "GirlvsGlobe86",
@@ -81,15 +74,15 @@ export const PALM_SCENES: readonly PalmScene[] = [
     name: { en: "Moonlit garden", fr: "Jardin au clair de lune", ur: "چاندنی باغ" },
     src: "/scenes/palm/moonlit-garden.webp",
     thumb: "/scenes/palm/moonlit-garden-thumb.webp",
-    unlockAt: 14,
+    unlockAt: 1,
     kind: "painting",
   },
   {
     id: "cloudy-oasis",
     name: { en: "Cloudy oasis", fr: "Oasis nuageuse", ur: "ابر آلود واحہ" },
-    src: cloudyOasis.url,
-    thumb: cloudyOasisThumb.url,
-    unlockAt: 30,
+    src: "/scenes/palm/cloudy-oasis.webp",
+    thumb: "/scenes/palm/cloudy-oasis-thumb.webp",
+    unlockAt: 1,
     kind: "photo",
     credit: {
       name: "Maciej Sypien",

@@ -17,7 +17,8 @@ const Slider = React.forwardRef<
     </SliderPrimitive.Track>
     <SliderPrimitive.Thumb
       aria-label={ariaLabel}
-      className="shadow-glow block h-5 w-5 rounded-full border-2 border-primary bg-background transition-transform active:scale-125 focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50" />
+      className="shadow-glow block h-5 w-5 rounded-full border-2 border-primary bg-background transition-transform active:scale-125 focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50"
+    />
   </SliderPrimitive.Root>
 ));
 Slider.displayName = SliderPrimitive.Root.displayName;

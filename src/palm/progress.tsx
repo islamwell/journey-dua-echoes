@@ -25,6 +25,8 @@ interface PalmProgressContextValue {
   ready: boolean;
   /** Records genuine reading or playing activity; the pure rules ignore duplicates. */
   noteActivity: () => void;
+  /** Picks any unlocked background scene immediately for today. */
+  selectScene: (id: PalmSceneId) => void;
 }
 
 interface PalmActionsContextValue {
@@ -117,10 +119,18 @@ export function PalmProgressProvider({ children }: { children: ReactNode }) {
   }, [commit, ready]);
 
   const dismissReward = useCallback(() => setReward(null), []);
+  const selectScene = useCallback(
+    (id: PalmSceneId) => {
+      const current = progressRef.current;
+      if (current.currentScene === id) return;
+      commit({ ...current, currentScene: id, rotationDay: localDay(new Date()) });
+    },
+    [commit],
+  );
 
   const progressValue = useMemo(
-    () => ({ progress, ready, noteActivity }),
-    [progress, ready, noteActivity],
+    () => ({ progress, ready, noteActivity, selectScene }),
+    [progress, ready, noteActivity, selectScene],
   );
   const actionsValue = useMemo(() => ({ ready, noteActivity }), [ready, noteActivity]);
   const rewardValue = useMemo(() => ({ reward, dismissReward }), [reward, dismissReward]);

@@ -57,20 +57,33 @@ function ReadPage() {
   return (
     <div className="flex h-full flex-col">
       <CategoryTabs value={category} onChange={openSection} />
-      <Carousel key={category} category={category} startId={activeId} />
+      <Carousel key={category} category={category} startId={activeId} requestedId={search.dua} />
     </div>
   );
 }
 
 /** One section's duas, swiped side to side. Remounted when the section changes. */
-function Carousel({ category, startId }: { category: Category; startId: string }) {
+function Carousel({
+  category,
+  startId,
+  requestedId,
+}: {
+  category: Category;
+  startId: string;
+  requestedId?: string | undefined;
+}) {
   const navigate = Route.useNavigate();
   const { select, current } = useAudioPlayer();
   const { t } = useStrings();
   const list = duasIn(category);
 
   useReadingActivity();
-  const [startIndex] = useState(() => Math.max(0, list.findIndex((d) => d.id === startId)));
+  const [startIndex] = useState(() =>
+    Math.max(
+      0,
+      list.findIndex((d) => d.id === startId),
+    ),
+  );
   const [index, setIndex] = useState(startIndex);
   const [viewportRef, embla] = useEmblaCarousel({ startIndex, duration: 22 });
 
@@ -96,6 +109,17 @@ function Carousel({ category, startId }: { category: Category; startId: string }
     if (dua) select(dua.id);
   }, [list, select, startIndex]);
 
+  // When the URL changes to another dua in the same section (e.g. Back/Forward), sync the slide.
+  useEffect(() => {
+    if (!embla || !requestedId) return;
+    const i = list.findIndex((d) => d.id === requestedId);
+    if (i >= 0 && i !== embla.selectedScrollSnap()) {
+      setIndex(i);
+      select(requestedId);
+      embla.scrollTo(i);
+    }
+  }, [embla, list, requestedId, select]);
+
   // When the player moves to another dua of this section (next/previous, lock screen), follow it.
   const lastPlayerId = useRef(current.id);
   useEffect(() => {
@@ -110,7 +134,13 @@ function Carousel({ category, startId }: { category: Category; startId: string }
       <div ref={viewportRef} className="min-h-0 flex-1 overflow-hidden">
         <div className="flex h-full touch-pan-y">
           {list.map((dua, i) => (
-            <DuaSlide key={dua.id} dua={dua} number={i + 1} total={list.length} active={i === index} />
+            <DuaSlide
+              key={dua.id}
+              dua={dua}
+              number={i + 1}
+              total={list.length}
+              active={i === index}
+            />
           ))}
         </div>
       </div>
@@ -125,7 +155,10 @@ function Carousel({ category, startId }: { category: Category; startId: string }
         >
           <ChevronLeft className="size-5" />
         </button>
-        <div aria-hidden className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-border nature:bg-foreground/30 palm:bg-foreground/30">
+        <div
+          aria-hidden
+          className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-border nature:bg-foreground/30 palm:bg-foreground/30"
+        >
           <span
             className="bg-gradient-progress block h-full rounded-full transition-[width] duration-500 ease-out"
             style={{ width: `${((index + 1) / list.length) * 100}%` }}

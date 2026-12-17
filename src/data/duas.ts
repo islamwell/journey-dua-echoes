@@ -52,10 +52,7 @@ const ORIGINALS: readonly (Omit<Dua, "translations"> & { translations: Localized
       fr: "Une fois installé à sa place ou sur sa monture",
       ur: "جب سواری پر بیٹھ جائیں",
     },
-    arabic: [
-      "سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ",
-      "وَإِنَّا إِلَى رَبِّنَا لَمُنقَلِبُونَ",
-    ],
+    arabic: ["سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ", "وَإِنَّا إِلَى رَبِّنَا لَمُنقَلِبُونَ"],
     translations: {
       en: "Glory be to Him who has placed this at our service, for we could never have mastered it ourselves. And surely to our Lord we shall return.",
       fr: "Gloire à Celui qui a mis ceci à notre service, alors que nous n'étions pas capables de le dominer. Et c'est vers notre Seigneur que nous retournerons.",

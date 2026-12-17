@@ -1,20 +1,25 @@
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useState,
-  type ReactNode,
-} from "react";
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 
 import { SettingsContext } from "./context";
 
 export { useSettings } from "./context";
 export { SETTINGS_BOOT_SCRIPT } from "./boot";
 
-import { DEFAULTS, STORAGE_KEY, changeLanguage, deviceDefaults, parseSettings, type Settings } from "./core";
+import {
+  DEFAULTS,
+  STORAGE_KEY,
+  changeLanguage,
+  deviceDefaults,
+  parseSettings,
+  type Settings,
+} from "./core";
 
-const BAR_COLOR = { light: "#f7f4ec", dark: "#12262a", nature: "#4a5568", palm: "#0b2430" } as const;
-
+const BAR_COLOR = {
+  light: "#f7f4ec",
+  dark: "#12262a",
+  nature: "#4a5568",
+  palm: "#0b2430",
+} as const;
 
 function applyToDocument(s: Settings) {
   const d = document.documentElement;
@@ -68,11 +73,20 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   }, [ready, settings]);
 
   const update = useCallback(
-    (patch: Partial<Settings>) => setSettings((s) => parseSettings({ ...s, ...patch, ...(patch.uiLang ? changeLanguage(patch.uiLang) : {}) }, s)),
+    (patch: Partial<Settings>) =>
+      setSettings((s) =>
+        parseSettings({ ...s, ...patch, ...(patch.uiLang ? changeLanguage(patch.uiLang) : {}) }, s),
+      ),
     [],
   );
-  const reset = useCallback(() => setSettings((s) => ({ ...deviceDefaults(navigator.languages), theme: s.theme })), []);
+  const reset = useCallback(
+    () => setSettings((s) => ({ ...deviceDefaults(navigator.languages), theme: s.theme })),
+    [],
+  );
 
-  const value = useMemo(() => ({ settings, ready, update, reset }), [settings, ready, update, reset]);
+  const value = useMemo(
+    () => ({ settings, ready, update, reset }),
+    [settings, ready, update, reset],
+  );
   return <SettingsContext.Provider value={value}>{children}</SettingsContext.Provider>;
 }

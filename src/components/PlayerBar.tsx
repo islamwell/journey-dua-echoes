@@ -22,13 +22,25 @@ export function PlayerBar() {
         <div className="min-w-0">
           <p
             key={p.current.id}
+            lang={lang}
             className="animate-rise truncate text-sm font-semibold text-foreground ur:font-urdu ur:text-base ur:leading-loose"
             data-testid="player-title"
           >
             {p.current.title[lang]}
           </p>
           <p className="truncate text-xs text-muted-foreground ur:font-urdu ur:text-sm ur:leading-loose">
-            {p.hasError ? t.playError : <span lang="ar" dir="rtl" data-testid="player-opening" className="font-arabic text-lg leading-normal">{arabicOpening(p.current.arabic)}</span>}
+            {p.hasError ? (
+              t.playError
+            ) : (
+              <span
+                lang="ar"
+                dir="rtl"
+                data-testid="player-opening"
+                className="font-arabic text-lg leading-normal"
+              >
+                {arabicOpening(p.current.arabic)}
+              </span>
+            )}
           </p>
         </div>
         <p dir="ltr" className="shrink-0 text-xs tabular-nums text-muted-foreground">

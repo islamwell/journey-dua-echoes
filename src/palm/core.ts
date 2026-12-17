@@ -23,7 +23,7 @@ export function freshProgress(): PalmProgress {
     lastActiveDay: null,
     streak: 0,
     longestStreak: 0,
-    unlocked: [STARTER_SCENE],
+    unlocked: PALM_SCENES.map((scene) => scene.id),
     rotationDay: null,
     currentScene: STARTER_SCENE,
   };
@@ -67,9 +67,8 @@ export function parseProgress(raw: unknown): PalmProgress {
     (scene) => scene.unlockAt === 1 || scene.unlockAt <= streak || savedUnlocks.includes(scene.id),
   ).map((scene) => scene.id);
   const savedScene = value["currentScene"];
-  const currentScene = isPalmSceneId(savedScene) && unlocked.includes(savedScene)
-    ? savedScene
-    : STARTER_SCENE;
+  const currentScene =
+    isPalmSceneId(savedScene) && unlocked.includes(savedScene) ? savedScene : STARTER_SCENE;
   const lastActiveDay = isDay(value["lastActiveDay"]) ? value["lastActiveDay"] : null;
   const rotationDay = isDay(value["rotationDay"]) ? value["rotationDay"] : null;
   return {
@@ -107,8 +106,8 @@ export function recordActivity(progress: PalmProgress, day: string): ActivityRes
   const rotated = rotateForDay(progress, day);
   if (rotated.lastActiveDay === day) return { progress: rotated, newlyUnlocked: [] };
 
-  const consecutive = rotated.lastActiveDay !== null &&
-    daysBetween(day, rotated.lastActiveDay) === 1;
+  const consecutive =
+    rotated.lastActiveDay !== null && daysBetween(day, rotated.lastActiveDay) === 1;
   const streak = consecutive ? rotated.streak + 1 : 1;
   const unlocked = PALM_SCENES.filter(
     (scene) => scene.unlockAt <= streak || rotated.unlocked.includes(scene.id),

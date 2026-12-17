@@ -37,7 +37,10 @@ export function PalmReward() {
           <Sparkles className="size-3.5" />
           {t.backgroundUnlocked}
         </p>
-        <p className="mt-1 truncate font-semibold ur:font-urdu ur:text-lg ur:leading-loose">
+        <p
+          lang={lang}
+          className="mt-1 truncate font-semibold ur:font-urdu ur:text-lg ur:leading-loose"
+        >
           {scene.name[lang]}
         </p>
       </div>
