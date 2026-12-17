@@ -165,7 +165,7 @@ function fromLibrary(key: string, category: Category, reciter = JUMAH): Dua {
 const travel = (key: string) => fromLibrary(key, "travel");
 
 const TRAVEL: readonly Dua[] = [
-  travel("leaving-home"),
+  fromLibrary("leaving-home", "travel", "Hisn al-Muslim"),
   travel("leaving-home-refuge"),
   original("boarding"),
   travel("boarding-full"),
