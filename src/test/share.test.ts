@@ -30,14 +30,14 @@ describe("sharing a dua on WhatsApp", () => {
 
   it("never links to a preview or a local copy", () => {
     expect(publicOrigin({ origin: "http://localhost:8080", hostname: "localhost" })).toBe(
-      "https://journey-dua-echoes.lovable.app",
+      "https://dua.nurulquran.com",
     );
     expect(
       publicOrigin({
         origin: "https://id-preview--x.lovable.app",
         hostname: "id-preview--x.lovable.app",
       }),
-    ).toBe("https://journey-dua-echoes.lovable.app");
+    ).toBe("https://dua.nurulquran.com");
     expect(
       publicOrigin({ origin: "https://dua.nurulquran.com", hostname: "dua.nurulquran.com" }),
     ).toBe("https://dua.nurulquran.com");

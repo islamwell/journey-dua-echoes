@@ -1,7 +1,7 @@
 import type { Dua, Lang, TranslationLang } from "@/data/types";
 
 /** Where shared links point when the app is opened somewhere that is not the public site. */
-export const APP_URL = "https://journey-dua-echoes.lovable.app";
+export const APP_URL = "https://dua.nurulquran.com";
 
 /**
  * The message sent when a dua is shared: title, Arabic, the translations the reader
