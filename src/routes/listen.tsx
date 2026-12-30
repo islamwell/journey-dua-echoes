@@ -177,6 +177,37 @@ function ListenPage() {
           </span>
         </p>
         <p className="mt-2 text-center text-xs leading-relaxed text-muted-foreground ur:font-urdu ur:text-sm ur:leading-loose">
+          {t.recitationsFrom}{" "}
+          <span dir="ltr" className="font-sans text-xs">
+            <a
+              href="https://quran.com/en/reciters/7"
+              target="_blank"
+              rel="noreferrer"
+              className="underline underline-offset-2"
+            >
+              Mishary Rashid Alafasy
+            </a>
+            {" · "}
+            <a
+              href="https://hisnmuslim.com"
+              target="_blank"
+              rel="noreferrer"
+              className="underline underline-offset-2"
+            >
+              Hamad Al-Durayhim — hisnmuslim.com
+            </a>
+            {" · "}
+            <a
+              href="https://opendua.org"
+              target="_blank"
+              rel="noreferrer"
+              className="underline underline-offset-2"
+            >
+              Muhammad Jumah for OpenDua, CC BY 4.0
+            </a>
+          </span>
+        </p>
+        <p className="mt-2 text-center text-xs leading-relaxed text-muted-foreground ur:font-urdu ur:text-sm ur:leading-loose">
           {t.textsFrom}{" "}
           <span dir="ltr" className="font-sans text-xs">
             <a

@@ -36,6 +36,11 @@ export const NORWEGIAN: Readonly<Record<string, string>> = {
   "farewell-provision":
     "Må Allah gi deg gudsfrykt som reiseforsyning, tilgi din synd og gjøre det gode lett for deg hvor du enn er.",
   "travellers-farewell": "Jeg overlater dere til Allah, som aldri lar det Han er betrodd, gå tapt.",
+  "entering-market":
+    "Det finnes ingen gud unntatt Allah alene, uten partner. All makt tilhører Ham, og all lovprisning tilhører Ham. Han gir liv og gir død, og Han lever og dør ikke. I Sin hånd ligger alt godt, og Han har makt over alle ting.",
+  "mount-stumble": "I Allahs navn.",
+  "travelling-glorification":
+    "Når vi stiger opp, forherliger vi Allah, og når vi går ned, lover og ærer vi Ham.",
   "throne-verse":
     "Jeg søker tilflukt hos Allah fra Satan, den utstøtte. Allah, det finnes ingen gud unntatt Ham, Den evig levende, Den som opprettholder alt. Verken døsighet eller søvn overmanner Ham. Alt i himlene og på jorden tilhører Ham. Hvem kan gå i forbønn hos Ham uten Hans tillatelse? Han vet hva som ligger foran dem og hva som ligger bak dem. De fatter ikke noe av Hans kunnskap unntatt det Han vil. Hans tronstol omfatter himlene og jorden, og det å bevare dem tretter Ham ikke. Han er Den opphøyde, Den veldige.",
   "three-surahs":

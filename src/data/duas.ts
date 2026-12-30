@@ -4,7 +4,9 @@
  * To add a dua:
  *   1. Add its text to LIBRARY in src/data/library.ts under a new key
  *      (Arabic split into lines, English, French and Urdu, a source).
- *   2. Drop its recitation at public/audio/<key>.mp3.
+ *   2. Drop its recitation at public/audio/<key>.mp3: Mishary Rashid Alafasy
+ *      for Quranic duas, Hamad Al-Durayhim's Hisn al-Muslim recitation from
+ *      hisnmuslim.com for the others (reciterFor below picks the label).
  *   3. Put the key in the section list below (TRAVEL, MORNING, EVENING or UMRAH) where it belongs.
  * Read, Listen, the player and offline saving all read these lists.
  *
@@ -20,11 +22,42 @@ export type { Category, Dua, DuaContent, Lang, TranslationLang, Localized } from
 const ALAFASY = "Mishary Rashid Alafasy";
 /** OpenDua recordings are CC BY 4.0: this credit must stay visible in the app. */
 const JUMAH = "Muhammad Jumah for OpenDua";
+/** Hisn al-Muslim recitations from hisnmuslim.com. */
+const DURAYHIM = "Hamad Al-Durayhim";
 
 const audio = (id: string, reciter: string): Dua["audio"] => ({
   src: `/audio/${id}.mp3`,
   reciter,
 });
+
+/** Files built from Alafasy's Quran recitation, verse by verse. */
+const ALAFASY_TRACKS: ReadonlySet<string> = new Set([
+  "boarding",
+  "maqam-ibrahim",
+  "throne-verse",
+  "three-surahs",
+  "yemeni-corner",
+]);
+
+/** OpenDua tracks kept only where no text-matching recording exists elsewhere. */
+const OPENDUA_TRACKS: ReadonlySet<string> = new Set([
+  "setting-out",
+  "returning",
+  "evening-kingdom",
+  "evening-by-you",
+  "evening-witness",
+  "evening-gratitude",
+  "evening-good-of-the-day",
+  "evening-way-of-islam",
+  "approaching-safa",
+  "on-safa-marwah",
+]);
+
+function reciterFor(id: string): string {
+  if (ALAFASY_TRACKS.has(id)) return ALAFASY;
+  if (OPENDUA_TRACKS.has(id)) return JUMAH;
+  return DURAYHIM;
+}
 
 const SETTING_OUT_AR = [
   "اللَّهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا الْبِرَّ وَالتَّقْوَىٰ، وَمِنَ الْعَمَلِ مَا تَرْضَىٰ،",
@@ -63,7 +96,7 @@ const ORIGINALS: readonly (Omit<Dua, "translations"> & { translations: Localized
       fr: "Coran 43:13–14 · Sahih Muslim",
       ur: "قرآن ۴۳:۱۳–۱۴ · صحیح مسلم",
     },
-    audio: audio("boarding", ALAFASY),
+    audio: audio("boarding", reciterFor("boarding")),
   },
   {
     id: "setting-out",
@@ -77,7 +110,7 @@ const ORIGINALS: readonly (Omit<Dua, "translations"> & { translations: Localized
     arabic: SETTING_OUT_AR,
     translations: SETTING_OUT,
     source: SAHIH_MUSLIM,
-    audio: audio("setting-out", JUMAH),
+    audio: audio("setting-out", reciterFor("setting-out")),
   },
   {
     id: "returning",
@@ -99,7 +132,7 @@ const ORIGINALS: readonly (Omit<Dua, "translations"> & { translations: Localized
       ur: `${SETTING_OUT.ur} ہم لوٹنے والے ہیں، توبہ کرنے والے ہیں، عبادت کرنے والے ہیں، اور اپنے رب ہی کی حمد کرنے والے ہیں۔`,
     },
     source: SAHIH_MUSLIM,
-    audio: audio("returning", JUMAH),
+    audio: audio("returning", reciterFor("returning")),
   },
   {
     id: "farewell",
@@ -121,7 +154,7 @@ const ORIGINALS: readonly (Omit<Dua, "translations"> & { translations: Localized
       fr: "Abou Dawoud et Tirmidhi (hassan)",
       ur: "ابو داؤد و ترمذی (حسن)",
     },
-    audio: audio("farewell", JUMAH),
+    audio: audio("farewell", reciterFor("farewell")),
   },
 ];
 
@@ -145,7 +178,7 @@ function original(id: string): Dua {
 }
 
 /** A dua from the library, placed in a section. One text can sit in several sections. */
-function fromLibrary(key: string, category: Category, reciter = JUMAH): Dua {
+function fromLibrary(key: string, category: Category): Dua {
   const content = LIBRARY[key];
   if (!content) throw new Error(`"${key}" is not in src/data/library.ts`);
   const own = category === "travel" || key.startsWith(`${category}-`);
@@ -155,21 +188,24 @@ function fromLibrary(key: string, category: Category, reciter = JUMAH): Dua {
     id: own ? key : `${category}-${key}`,
     category,
     occasion: content.occasion ?? SECTION_OCCASION[category],
-    audio: audio(key, reciter),
+    audio: audio(key, reciterFor(key)),
   };
 }
 
 const travel = (key: string) => fromLibrary(key, "travel");
 
 const TRAVEL: readonly Dua[] = [
-  fromLibrary("leaving-home", "travel", "Hisn al-Muslim"),
+  travel("leaving-home"),
   travel("leaving-home-refuge"),
   original("boarding"),
   travel("boarding-full"),
   original("setting-out"),
+  travel("travelling-glorification"),
   travel("at-dawn"),
   travel("stopping"),
   travel("entering-town"),
+  travel("entering-market"),
+  travel("mount-stumble"),
   original("returning"),
   travel("homeward-heights"),
   original("farewell"),
@@ -199,6 +235,7 @@ const MORNING: readonly Dua[] = [
   "glory-beyond-count",
   "beneficial-knowledge",
   "seeking-forgiveness",
+  "perfect-words",
   "blessings-on-the-prophet",
 ].map((key) => fromLibrary(key, "morning"));
 
@@ -231,7 +268,7 @@ const UMRAH: readonly Dua[] = [
   fromLibrary("talbiyah", "umrah"),
   fromLibrary("black-stone", "umrah"),
   fromLibrary("yemeni-corner", "umrah"),
-  fromLibrary("maqam-ibrahim", "umrah", ALAFASY),
+  fromLibrary("maqam-ibrahim", "umrah"),
   fromLibrary("approaching-safa", "umrah"),
   fromLibrary("on-safa-marwah", "umrah"),
 ];

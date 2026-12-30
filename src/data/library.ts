@@ -1,8 +1,11 @@
 /**
  * Duas from Hisn al-Muslim, with the Arabic and English wording adapted from OpenDua
  * (https://opendua.org, CC BY 4.0). French and Urdu were written for this app.
- * Each entry's recitation is public/audio/<key>.mp3. src/data/duas.ts decides which
- * section each one appears in and in what order.
+ * Each entry's recitation is public/audio/<key>.mp3: Mishary Rashid Alafasy for the
+ * Quranic duas, Hamad Al-Durayhim for the other Hisn al-Muslim duas (hisnmuslim.com),
+ * and Muhammad Jumah for OpenDua tracks kept where no other recording exists
+ * (src/data/duas.ts names the reciter of every file). src/data/duas.ts decides which
+ * section each dua appears in and in what order.
  */
 import type { DuaContent } from "./types";
 
@@ -181,6 +184,54 @@ export const LIBRARY: Record<string, DuaContent> = {
       ur: "میں تمہیں اللہ کے سپرد کرتا ہوں، جس کے سپرد کی ہوئی چیزیں ضائع نہیں ہوتیں۔",
     },
     source: { en: "Ahmad · Ibn Majah", fr: "Ahmad · Ibn Majah", ur: "مسند احمد · ابن ماجہ" },
+  },
+  "entering-market": {
+    title: { en: "Entering the market", fr: "En entrant au marché", ur: "بازار میں داخل ہونے کی دعا" },
+    occasion: {
+      en: "When you walk into a market or bazaar",
+      fr: "En entrant dans un marché ou un souk",
+      ur: "جب بازار میں داخل ہوں",
+    },
+    arabic: [
+      "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ،",
+      "يُحْيِي وَيُمِيتُ، وَهُوَ حَيٌّ لَا يَمُوتُ، بِيَدِهِ الْخَيْرُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
+    ],
+    translations: {
+      en: "None has the right to be worshipped except Allah, alone, without partner. To Him belong all sovereignty and praise. He gives life and causes death, and He is living and does not die. In His hand is all good, and He has power over all things.",
+      fr: "Nul ne mérite d'être adoré sauf Allah, Seul, sans associé. À Lui la royauté, à Lui la louange. Il donne la vie et donne la mort, et Il vit et ne meurt pas. Dans Sa main est tout bien, et Il est capable de toute chose.",
+      ur: "اللہ کے سوا کوئی معبود نہیں، وہ اکیلا ہے، اس کا کوئی شریک نہیں، اسی کی بادشاہی ہے اور اسی کے لیے سب تعریف ہے۔ وہی زندگی دیتا اور موت دیتا ہے، اور وہ زندہ ہے، کبھی نہیں مرے گا۔ ہر بھلائی اس کے ہاتھ میں ہے، اور وہ ہر چیز پر قادر ہے۔",
+    },
+    source: { en: "Hisn al-Muslim", fr: "Hisn al-Muslim", ur: "حصن المسلم" },
+  },
+  "mount-stumble": {
+    title: { en: "When the ride stumbles", fr: "Quand la monture trébuche", ur: "سواری ٹھوکر کھا جائے" },
+    occasion: {
+      en: "When your vehicle jolts or stumbles",
+      fr: "Quand le véhicule cahote ou trébuche",
+      ur: "جب سواری ٹھوکر کھا جائے",
+    },
+    arabic: ["بِسْمِ الِلَّهِ"],
+    translations: {
+      en: "In the name of Allah.",
+      fr: "Au nom d'Allah.",
+      ur: "اللہ کے نام کے ساتھ۔",
+    },
+    source: { en: "Hisn al-Muslim", fr: "Hisn al-Muslim", ur: "حصن المسلم" },
+  },
+  "travelling-glorification": {
+    title: { en: "On climbs and descents", fr: "Montées et descentes", ur: "چڑھائی اور اترائی کا ذکر" },
+    occasion: {
+      en: "Going up a rise, magnify Allah; coming down, glorify Him",
+      fr: "En montant, proclame la grandeur d'Allah ; en descendant, glorifie-Le",
+      ur: "اوپر چڑھتے وقت اللہ اکبر کہیں، نیچے اترتے وقت سبحان اللہ کہیں",
+    },
+    arabic: ["اللَّهُ أَكْبَرُ", "سُبْحَانَ الِلَّهِ"],
+    translations: {
+      en: "Going up we say: Allah is the Greatest. Coming down we say: Glory be to Allah.",
+      fr: "En montant nous disons : Allah est le Plus Grand. En descendant nous disons : Gloire à Allah.",
+      ur: "اوپر چڑھتے وقت کہتے ہیں: اللہ سب سے بڑا ہے۔ نیچے اترتے وقت کہتے ہیں: اللہ پاک ہے۔",
+    },
+    source: { en: "Sahih Muslim", fr: "Sahih Muslim", ur: "صحیح مسلم" },
   },
   "throne-verse": {
     title: { en: "The Throne Verse", fr: "Le verset du Trône", ur: "آیت الکرسی" },
